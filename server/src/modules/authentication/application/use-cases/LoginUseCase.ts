@@ -29,8 +29,14 @@ export class LoginUseCase {
       throw AppError.unauthorized('Invalid credentials');
     }
 
-    const accessToken = await this.jwtTokenGenerator.generateAccessToken({ userId: user.id });
-    const refreshToken = await this.jwtTokenGenerator.generateRefreshToken({ userId: user.id });
+    const accessToken = await this.jwtTokenGenerator.generateAccessToken({
+      userId: user.id,
+      role: user.role,
+    });
+    const refreshToken = await this.jwtTokenGenerator.generateRefreshToken({
+      userId: user.id,
+      role: user.role,
+    });
 
     return {
       user,

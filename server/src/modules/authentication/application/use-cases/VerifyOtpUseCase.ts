@@ -66,10 +66,12 @@ export class VerifyOtpUseCase {
 
     const accessToken = await this.jwtTokenGenerator.generateAccessToken({
       userId: user.id,
+      role: user.role,
     });
 
     const refreshToken = await this.jwtTokenGenerator.generateRefreshToken({
       userId: user.id,
+      role: user.role,
     });
 
     return {

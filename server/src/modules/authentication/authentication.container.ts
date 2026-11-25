@@ -10,10 +10,15 @@ import { JwtTokenGenerator } from './infrastructure/services/JwtTokenGenerator.j
 import { InitiateRegistrationUseCase } from './application/use-cases/InitiateRegistrationUseCase.js';
 import { VerifyOtpUseCase } from './application/use-cases/VerifyOtpUseCase.js';
 import { LoginUseCase } from './application/use-cases/LoginUseCase.js';
+import { GetCurrentUserUseCase } from './application/use-cases/GetCurrentUserUseCase.js';
+
+import { createAuthenticateMiddleware } from './presentation/middlewares/authenticate.middleware.js';
+import { authorizeRole } from './presentation/middlewares/authorize.middleware.js';
 
 import { RegisterController } from './presentation/controllers/RegisterController.js';
 import { VerifyOtpController } from './presentation/controllers/VerifyOtpController.js';
 import { LoginController } from './presentation/controllers/LoginController.js';
+import { GetCurrentUserController } from './presentation/controllers/GetCurrentUserController.js';
 
 // adapters & services
 const userRepo = new MongoUserRepository();
@@ -45,8 +50,14 @@ const verifyOtpUseCase = new VerifyOtpUseCase(
 );
 
 const loginUseCase = new LoginUseCase(userRepo, passwordHasher, jwtTokenGenerator);
+const getCurrentUserUseCase = new GetCurrentUserUseCase(userRepo);
+
+// middlewares
+export const authenticateMiddleware = createAuthenticateMiddleware(jwtTokenGenerator);
+export { authorizeRole };
 
 // controllers
 export const registerController = new RegisterController(initiateRegistrationUseCase);
 export const verifyOtpController = new VerifyOtpController(verifyOtpUseCase);
 export const loginController = new LoginController(loginUseCase);
+export const getCurrentUserController = new GetCurrentUserController(getCurrentUserUseCase);

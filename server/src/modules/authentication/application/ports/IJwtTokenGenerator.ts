@@ -1,5 +1,8 @@
+import type { UserRole } from '../../domain/types/UserRole.js';
+
 export interface JwtPayload {
   userId: string;
+  role: UserRole;
 }
 
 export interface IJwtTokenGenerator {
