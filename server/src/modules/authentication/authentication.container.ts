@@ -11,6 +11,8 @@ import { InitiateRegistrationUseCase } from './application/use-cases/InitiateReg
 import { VerifyOtpUseCase } from './application/use-cases/VerifyOtpUseCase.js';
 import { LoginUseCase } from './application/use-cases/LoginUseCase.js';
 import { GetCurrentUserUseCase } from './application/use-cases/GetCurrentUserUseCase.js';
+import { RefreshTokenUseCase } from './application/use-cases/RefreshTokenUseCase.js';
+import { ChangePasswordUseCase } from './application/use-cases/ChangePasswordUseCase.js';
 
 import { createAuthenticateMiddleware } from './presentation/middlewares/authenticate.middleware.js';
 import { authorizeRole } from './presentation/middlewares/authorize.middleware.js';
@@ -19,6 +21,9 @@ import { RegisterController } from './presentation/controllers/RegisterControlle
 import { VerifyOtpController } from './presentation/controllers/VerifyOtpController.js';
 import { LoginController } from './presentation/controllers/LoginController.js';
 import { GetCurrentUserController } from './presentation/controllers/GetCurrentUserController.js';
+import { LogoutController } from './presentation/controllers/LogoutController.js';
+import { RefreshTokenController } from './presentation/controllers/RefreshTokenController.js';
+import { ChangePasswordController } from './presentation/controllers/ChangePasswordController.js';
 
 // adapters & services
 const userRepo = new MongoUserRepository();
@@ -51,6 +56,8 @@ const verifyOtpUseCase = new VerifyOtpUseCase(
 
 const loginUseCase = new LoginUseCase(userRepo, passwordHasher, jwtTokenGenerator);
 const getCurrentUserUseCase = new GetCurrentUserUseCase(userRepo);
+const refreshTokenUseCase = new RefreshTokenUseCase(jwtTokenGenerator, userRepo);
+const changePasswordUseCase = new ChangePasswordUseCase(userRepo, passwordHasher);
 
 // middlewares
 export const authenticateMiddleware = createAuthenticateMiddleware(jwtTokenGenerator);
@@ -61,3 +68,6 @@ export const registerController = new RegisterController(initiateRegistrationUse
 export const verifyOtpController = new VerifyOtpController(verifyOtpUseCase);
 export const loginController = new LoginController(loginUseCase);
 export const getCurrentUserController = new GetCurrentUserController(getCurrentUserUseCase);
+export const logoutController = new LogoutController();
+export const refreshTokenController = new RefreshTokenController(refreshTokenUseCase);
+export const changePasswordController = new ChangePasswordController(changePasswordUseCase);

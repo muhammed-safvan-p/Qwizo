@@ -101,6 +101,16 @@ export class User {
     this.props.updatedAt = new Date();
   }
 
+  updateProfile(params: { name?: string; avatarUrl?: string | null }): void {
+    if (params.name !== undefined) {
+      this.props.name = params.name.trim();
+    }
+    if (params.avatarUrl !== undefined) {
+      this.props.avatarUrl = params.avatarUrl;
+    }
+    this.props.updatedAt = new Date();
+  }
+
   suspend(): void {
     this.props.isSuspended = true;
     this.props.updatedAt = new Date();

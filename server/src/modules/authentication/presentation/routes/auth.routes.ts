@@ -4,6 +4,9 @@ import {
   verifyOtpController,
   loginController,
   getCurrentUserController,
+  logoutController,
+  refreshTokenController,
+  changePasswordController,
   authenticateMiddleware,
 } from '../../authentication.container.js';
 
@@ -13,5 +16,8 @@ authRouter.post('/register', registerController.handle);
 authRouter.post('/verify-otp', verifyOtpController.handle);
 authRouter.post('/login', loginController.handle);
 authRouter.get('/me', authenticateMiddleware, getCurrentUserController.handle);
+authRouter.post('/logout', logoutController.handle);
+authRouter.post('/refresh', refreshTokenController.handle);
+authRouter.patch('/change-password', authenticateMiddleware, changePasswordController.handle);
 
 export default authRouter;
