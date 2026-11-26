@@ -14,8 +14,6 @@ export interface UserProps {
   passwordHash: string | null;
   role: UserRole;
   avatarUrl?: string | null;
-  isEmailVerified: boolean;
-  emailVerifiedAt: Date | null;
   isSuspended: boolean;
   authProvider: 'local' | 'google';
   credits: UserCredits;
@@ -46,8 +44,6 @@ export class User {
       passwordHash: params.passwordHash,
       role: params.role ?? 'USER',
       avatarUrl: null,
-      isEmailVerified: true,
-      emailVerifiedAt: now,
       isSuspended: false,
       authProvider: params.authProvider ?? 'local',
       credits: { balance: 0, reserved: 0, lifetimeEarned: 0, lifetimeSpent: 0 },
@@ -73,12 +69,6 @@ export class User {
   }
   get avatarUrl(): string | null | undefined {
     return this.props.avatarUrl;
-  }
-  get isEmailVerified(): boolean {
-    return this.props.isEmailVerified;
-  }
-  get emailVerifiedAt(): Date | null {
-    return this.props.emailVerifiedAt;
   }
   get isSuspended(): boolean {
     return this.props.isSuspended;

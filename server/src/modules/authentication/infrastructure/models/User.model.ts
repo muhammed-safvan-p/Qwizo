@@ -7,8 +7,6 @@ export interface IUserDoc {
   passwordHash: string | null;
   role: 'USER' | 'ADMIN';
   avatarUrl?: string | null;
-  isEmailVerified: boolean;
-  emailVerifiedAt?: Date | null;
   isSuspended: boolean;
   authProvider: 'local' | 'google';
   credits: {
@@ -50,14 +48,6 @@ const userSchema = new Schema<IUserDoc>(
     },
     avatarUrl: {
       type: String,
-      default: null,
-    },
-    isEmailVerified: {
-      type: Boolean,
-      default: false,
-    },
-    emailVerifiedAt: {
-      type: Date,
       default: null,
     },
     isSuspended: {

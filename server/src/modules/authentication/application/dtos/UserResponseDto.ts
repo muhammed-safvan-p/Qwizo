@@ -7,7 +7,6 @@ export interface UserResponseDto {
   email: string;
   role: UserRole;
   avatarUrl: string | null;
-  isEmailVerified: boolean;
   credits: UserCredits;
   createdAt: string;
   updatedAt: string;

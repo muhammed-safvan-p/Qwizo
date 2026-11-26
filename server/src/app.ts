@@ -6,6 +6,7 @@ import { notFoundHandler } from './shared/presentation/middlewares/notFoundHandl
 import { errorHandler } from './shared/presentation/middlewares/errorHandler.js';
 import authRouter from './modules/authentication/presentation/routes/auth.routes.js';
 import userRouter from './modules/user/presentation/routes/user.routes.js';
+import adminRouter from './modules/admin/presentation/routes/admin.routes.js';
 
 const app: Application = express();
 
@@ -29,6 +30,9 @@ app.use('/api/auth', authRouter);
 
 // User routes
 app.use('/api/users', userRouter);
+
+// Admin routes
+app.use('/api/admin', adminRouter);
 
 // 404 handler for undefined routes
 app.use(notFoundHandler);

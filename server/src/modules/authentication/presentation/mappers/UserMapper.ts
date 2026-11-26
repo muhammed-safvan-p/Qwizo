@@ -9,7 +9,6 @@ export class UserMapper {
       email: user.email,
       role: user.role,
       avatarUrl: user.avatarUrl ?? null,
-      isEmailVerified: user.isEmailVerified,
       credits: user.credits,
       createdAt: user.createdAt.toISOString(),
       updatedAt: user.updatedAt.toISOString(),
