@@ -17,10 +17,6 @@ export class MongoAdminUserRepository implements IAdminUserRepository {
       query.$or = [{ name: pattern }, { email: pattern }];
     }
 
-    if (filters.role !== undefined) {
-      query.role = filters.role;
-    }
-
     if (filters.isSuspended !== undefined) {
       query.isSuspended = filters.isSuspended;
     }

@@ -5,7 +5,6 @@ export interface GetUsersListInputDto {
   page: number;
   limit: number;
   search?: string;
-  role?: UserRole;
   isSuspended?: boolean;
 }
 
@@ -14,6 +13,8 @@ export interface PaginationMeta {
   page: number;
   limit: number;
   totalPages: number;
+  hasNextPage: boolean;
+  hasPrevPage: boolean;
 }
 
 export interface GetUsersListOutputDto {
