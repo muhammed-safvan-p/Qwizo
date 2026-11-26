@@ -12,6 +12,7 @@ export interface AuthContextValue {
   isAuthenticated: boolean;
   isInitializing: boolean;
   setSession: (session: AuthSession) => void;
+  updateUser: (user: AuthUser) => void;
   clearSession: () => void;
 }
 

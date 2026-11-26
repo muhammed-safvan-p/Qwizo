@@ -15,6 +15,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setUser(session.user);
   }, []);
 
+  const updateUser = useCallback((nextUser: AuthUser) => {
+    setUser(nextUser);
+  }, []);
+
   const clearSession = useCallback(() => {
     setAccessToken(null);
     setTokenState(null);
@@ -65,6 +69,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         isAuthenticated: Boolean(accessToken && user),
         isInitializing,
         setSession,
+        updateUser,
         clearSession,
       }}
     >

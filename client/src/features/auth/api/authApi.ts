@@ -2,12 +2,15 @@ import { apiClient, refreshAccessToken } from '@/shared/api/axios';
 import type {
   ApiSuccessResponse,
   CurrentUserResponseData,
+  ForgotPasswordRequest,
   LoginRequest,
   LoginResponseData,
   RegisterRequest,
   RegisterResponseData,
+  ResetPasswordRequest,
   VerifyOtpRequest,
   VerifyOtpResponseData,
+  VerifyResetTokenResponseData,
 } from '@/features/auth/types/auth.types';
 
 export const authApi = {
@@ -41,6 +44,30 @@ export const authApi = {
 
   async getCurrentUser(): Promise<ApiSuccessResponse<CurrentUserResponseData>> {
     const { data } = await apiClient.get<ApiSuccessResponse<CurrentUserResponseData>>('/auth/me');
+    return data;
+  },
+
+  async forgotPassword(payload: ForgotPasswordRequest): Promise<ApiSuccessResponse<null>> {
+    const { data } = await apiClient.post<ApiSuccessResponse<null>>(
+      '/auth/forgot-password',
+      payload,
+    );
+    return data;
+  },
+
+  async verifyResetToken(token: string): Promise<ApiSuccessResponse<VerifyResetTokenResponseData>> {
+    const { data } = await apiClient.get<ApiSuccessResponse<VerifyResetTokenResponseData>>(
+      '/auth/reset-password/verify',
+      { params: { token } },
+    );
+    return data;
+  },
+
+  async resetPassword(payload: ResetPasswordRequest): Promise<ApiSuccessResponse<null>> {
+    const { data } = await apiClient.post<ApiSuccessResponse<null>>(
+      '/auth/reset-password',
+      payload,
+    );
     return data;
   },
 

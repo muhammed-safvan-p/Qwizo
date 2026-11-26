@@ -63,3 +63,17 @@ export interface RefreshResponseData {
 export interface CurrentUserResponseData {
   user: AuthUser;
 }
+
+export interface ForgotPasswordRequest {
+  email: string;
+}
+
+export interface VerifyResetTokenResponseData {
+  valid: boolean;
+}
+
+export interface ResetPasswordRequest {
+  token: string;
+  newPassword: string;
+  confirmPassword: string;
+}
