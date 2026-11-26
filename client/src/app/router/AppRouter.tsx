@@ -2,13 +2,21 @@ import { lazy, Suspense } from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router';
 import { GuestRoute } from '@/app/router/GuestRoute';
 import { ProtectedRoute } from '@/app/router/ProtectedRoute';
+import { AdminLayout } from '@/features/admin/layouts/AdminLayout';
+import { UserLayout } from '@/features/dashboard/layouts/UserLayout';
 import { Spinner } from '@/shared/ui';
 
 const LandingPage = lazy(() => import('@/features/landing/pages/LandingPage'));
 const AuthPage = lazy(() => import('@/features/auth/pages/AuthPage'));
 const VerifyOtpPage = lazy(() => import('@/features/auth/pages/VerifyOtpPage'));
+const ResetPasswordPage = lazy(() => import('@/features/auth/pages/ResetPasswordPage'));
 const DashboardPage = lazy(() => import('@/features/dashboard/pages/DashboardPage'));
+const ProfilePage = lazy(() => import('@/features/profile/pages/ProfilePage'));
+const WorkspacePlaceholderPage = lazy(
+  () => import('@/features/dashboard/pages/WorkspacePlaceholderPage'),
+);
 const AdminDashboardPage = lazy(() => import('@/features/admin/pages/AdminDashboardPage'));
+const AdminUsersPage = lazy(() => import('@/features/admin/pages/AdminUsersPage'));
 const DesignSystemPage = lazy(() => import('@/features/design-system/pages/DesignSystemPage'));
 
 function RouteFallback() {
@@ -50,21 +58,123 @@ export function AppRouter() {
             }
           />
           <Route
-            path="/dashboard"
+            path="/reset-password"
+            element={
+              <GuestRoute>
+                <ResetPasswordPage />
+              </GuestRoute>
+            }
+          />
+
+          <Route
             element={
               <ProtectedRoute allowedRoles={['USER']}>
-                <DashboardPage />
+                <UserLayout />
               </ProtectedRoute>
             }
-          />
+          >
+            <Route path="/dashboard" element={<DashboardPage />} />
+            <Route path="/profile" element={<ProfilePage />} />
+            <Route
+              path="/my-tests"
+              element={
+                <WorkspacePlaceholderPage
+                  title="My Tests"
+                  description="Your saved and generated quizzes will appear here."
+                />
+              }
+            />
+            <Route
+              path="/attempts"
+              element={
+                <WorkspacePlaceholderPage
+                  title="Attempts"
+                  description="Review your past quiz attempts, scores, and AI explanations."
+                />
+              }
+            />
+            <Route
+              path="/create-quiz"
+              element={
+                <WorkspacePlaceholderPage
+                  title="Create Quiz"
+                  description="Generate an AI-powered quiz from text, documents, or topics."
+                />
+              }
+            />
+            <Route
+              path="/live/join"
+              element={
+                <WorkspacePlaceholderPage
+                  title="Join Live Quiz"
+                  description="Enter a room code to join a live multiplayer quiz session."
+                />
+              }
+            />
+            <Route
+              path="/live/host"
+              element={
+                <WorkspacePlaceholderPage
+                  title="Host Live Quiz"
+                  description="Launch and host a real-time quiz session for participants."
+                />
+              }
+            />
+            <Route
+              path="/credits"
+              element={
+                <WorkspacePlaceholderPage
+                  title="Credits"
+                  description="View your AI credit balance and usage history."
+                />
+              }
+            />
+          </Route>
+
           <Route
-            path="/admin/dashboard"
             element={
               <ProtectedRoute allowedRoles={['ADMIN']}>
-                <AdminDashboardPage />
+                <AdminLayout />
               </ProtectedRoute>
             }
-          />
+          >
+            <Route path="/admin/dashboard" element={<AdminDashboardPage />} />
+            <Route path="/admin/users" element={<AdminUsersPage />} />
+            <Route
+              path="/admin/credits"
+              element={
+                <WorkspacePlaceholderPage
+                  title="Credit & Revenue"
+                  description="Monitor AI credit purchases, usage, and platform revenue."
+                  backTo="/admin/dashboard"
+                  backLabel="Back to Overview"
+                />
+              }
+            />
+            <Route
+              path="/admin/ai-gateway"
+              element={
+                <WorkspacePlaceholderPage
+                  title="AI Gateway & Cost"
+                  description="Track LLM provider latency, token usage, and inference costs."
+                  backTo="/admin/dashboard"
+                  backLabel="Back to Overview"
+                />
+              }
+            />
+            <Route
+              path="/admin/settings"
+              element={
+                <WorkspacePlaceholderPage
+                  title="System Settings"
+                  description="Configure global platform defaults, rate limits, and feature flags."
+                  backTo="/admin/dashboard"
+                  backLabel="Back to Overview"
+                />
+              }
+            />
+          </Route>
+
           <Route path="/design-system" element={<DesignSystemPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
