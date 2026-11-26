@@ -31,6 +31,7 @@ export class MongoUserProfileRepository implements IUserProfileRepository {
       {
         $set: {
           name: user.name,
+          passwordHash: user.passwordHash,
           avatarUrl: user.avatarUrl ?? null,
           updatedAt: user.updatedAt,
         },
