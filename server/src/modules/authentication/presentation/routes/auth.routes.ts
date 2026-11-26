@@ -6,7 +6,9 @@ import {
   getCurrentUserController,
   logoutController,
   refreshTokenController,
-  changePasswordController,
+  forgotPasswordController,
+  verifyResetTokenController,
+  resetPasswordController,
   authenticateMiddleware,
 } from '../../authentication.container.js';
 
@@ -18,6 +20,8 @@ authRouter.post('/login', loginController.handle);
 authRouter.get('/me', authenticateMiddleware, getCurrentUserController.handle);
 authRouter.post('/logout', logoutController.handle);
 authRouter.post('/refresh', refreshTokenController.handle);
-authRouter.patch('/change-password', authenticateMiddleware, changePasswordController.handle);
+authRouter.post('/forgot-password', forgotPasswordController.handle);
+authRouter.get('/reset-password/verify', verifyResetTokenController.handle);
+authRouter.post('/reset-password', resetPasswordController.handle);
 
 export default authRouter;

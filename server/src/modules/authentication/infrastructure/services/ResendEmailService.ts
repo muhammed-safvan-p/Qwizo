@@ -37,7 +37,33 @@ export class ResendEmailService implements IEmailService {
     });
   }
 
-  async sendPasswordResetLink(_to: string, _name: string, _resetLink: string): Promise<void> {
-    // For password reset flow in Phase 12
+  async sendPasswordResetLink(to: string, name: string, resetLink: string): Promise<void> {
+    if (!this.resend) {
+      console.log(`\n======================================================`);
+      console.log(`[DEV EMAIL SERVICE] 🔑 Password Reset Link for ${name} <${to}>`);
+      if (process.env.NODE_ENV !== 'production') {
+        console.log(`Reset URL: ${resetLink} (Valid for 15 minutes)`);
+      }
+      console.log(`======================================================\n`);
+      return;
+    }
+
+    await this.resend.emails.send({
+      from: this.fromEmail,
+      to,
+      subject: 'Reset Your Qwizo Password',
+      html: `
+        <div style="font-family: Arial, sans-serif; padding: 20px;">
+          <h2>Reset your Qwizo password, ${name}</h2>
+          <p>We received a request to reset your password. Click the button below to choose a new password:</p>
+          <p style="margin: 24px 0;">
+            <a href="${resetLink}" style="background-color: #2563EB; color: #ffffff; padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: 600;">
+              Reset Password
+            </a>
+          </p>
+          <p>This link will expire in 15 minutes. If you did not request a password reset, you can safely ignore this email.</p>
+        </div>
+      `,
+    });
   }
 }

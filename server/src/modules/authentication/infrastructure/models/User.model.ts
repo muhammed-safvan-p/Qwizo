@@ -72,5 +72,8 @@ const userSchema = new Schema<IUserDoc>(
   },
 );
 
+userSchema.index({ createdAt: -1 });
+userSchema.index({ isSuspended: 1 });
+
 export const UserModel: Model<IUserDoc> =
   mongoose.models.User || mongoose.model<IUserDoc>('User', userSchema);
