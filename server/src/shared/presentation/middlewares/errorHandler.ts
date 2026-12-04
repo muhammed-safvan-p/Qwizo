@@ -1,6 +1,7 @@
 import type { Request, Response, NextFunction, ErrorRequestHandler } from 'express';
 import { ZodError } from 'zod';
-import { AppError } from '../../errors/AppError.js';
+import { AppError } from '../../errors/AppError';
+import { COMMON_MESSAGES } from '../../constants/messages';
 
 interface NormalizedError {
   statusCode: number;
@@ -24,7 +25,7 @@ const mapAppError = (err: AppError): NormalizedError => ({
 const mapZodError = (err: ZodError): NormalizedError => ({
   statusCode: 400,
   code: 'VALIDATION_ERROR',
-  message: 'Validation failed.',
+  message: COMMON_MESSAGES.VALIDATION_FAILED,
   details: err.issues.map((issue) => ({
     path: issue.path.join('.'),
     message: issue.message,
@@ -36,7 +37,7 @@ const mapMongooseError = (err: Error & { code?: number }): NormalizedError | nul
     return {
       statusCode: 409,
       code: 'DUPLICATE_RESOURCE',
-      message: 'A resource with that identifier already exists.',
+      message: COMMON_MESSAGES.DUPLICATE_RESOURCE,
     };
   }
 
@@ -44,7 +45,7 @@ const mapMongooseError = (err: Error & { code?: number }): NormalizedError | nul
     return {
       statusCode: 400,
       code: 'INVALID_IDENTIFIER',
-      message: 'Invalid identifier format.',
+      message: COMMON_MESSAGES.INVALID_ID_FORMAT,
     };
   }
 
@@ -78,7 +79,7 @@ const normalizeError = (err: unknown): NormalizedError => {
   return {
     statusCode: 500,
     code: 'INTERNAL_SERVER_ERROR',
-    message: 'An unexpected error occurred.',
+    message: COMMON_MESSAGES.UNEXPECTED_ERROR,
   };
 };
 

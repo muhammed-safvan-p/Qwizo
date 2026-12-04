@@ -2,11 +2,13 @@ import express, { type Application } from 'express';
 import cookieParser from 'cookie-parser';
 import cors from 'cors';
 import morgan from 'morgan';
-import { notFoundHandler } from './shared/presentation/middlewares/notFoundHandler.js';
-import { errorHandler } from './shared/presentation/middlewares/errorHandler.js';
-import authRouter from './modules/authentication/presentation/routes/auth.routes.js';
-import userRouter from './modules/user/presentation/routes/user.routes.js';
-import adminRouter from './modules/admin/presentation/routes/admin.routes.js';
+import { notFoundHandler } from './shared/presentation/middlewares/notFoundHandler';
+import { errorHandler } from './shared/presentation/middlewares/errorHandler';
+import authRouter from './modules/authentication/presentation/routes/auth.routes';
+import userRouter from './modules/user/presentation/routes/user.routes';
+import adminRouter from './modules/admin/presentation/routes/admin.routes';
+import { API_BASE_ROUTES } from './shared/presentation/constants/apiRoutes';
+import { COMMON_MESSAGES } from './shared/constants/messages';
 
 const app: Application = express();
 
@@ -18,21 +20,21 @@ app.use(cookieParser());
 app.use(cors());
 
 // Health check endpoint
-app.get('/health', (_req, res) => {
+app.get(API_BASE_ROUTES.HEALTH, (_req, res) => {
   res.status(200).json({
     success: true,
-    message: 'Server running fine.',
+    message: COMMON_MESSAGES.SERVER_RUNNING,
   });
 });
 
 // Authentication routes
-app.use('/api/auth', authRouter);
+app.use(API_BASE_ROUTES.AUTH, authRouter);
 
 // User routes
-app.use('/api/users', userRouter);
+app.use(API_BASE_ROUTES.USERS, userRouter);
 
 // Admin routes
-app.use('/api/admin', adminRouter);
+app.use(API_BASE_ROUTES.ADMIN, adminRouter);
 
 // 404 handler for undefined routes
 app.use(notFoundHandler);

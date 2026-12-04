@@ -1,8 +1,7 @@
-import dotenv from 'dotenv';
-dotenv.config();
+import 'dotenv/config';
 
-import app from './app.js';
-import { connectDatabase } from './shared/infrastructure/database/mongo.connection.js';
+import app from './app';
+import { connectDatabase } from './shared/infrastructure/database/mongo.connection';
 
 const PORT = process.env.PORT || 5000;
 
