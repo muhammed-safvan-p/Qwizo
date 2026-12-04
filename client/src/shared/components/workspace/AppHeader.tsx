@@ -1,7 +1,6 @@
-import { useState, type ReactNode } from 'react';
-import { Bell, LogOut, Menu, Moon, PanelLeft, Sun } from 'lucide-react';
-import { Link, useNavigate } from 'react-router';
-import { authApi } from '@/features/auth/api/authApi';
+import type { ReactNode } from 'react';
+import { Bell, Menu, Moon, PanelLeft, Sun } from 'lucide-react';
+import { Link } from 'react-router';
 import { useAuth } from '@/shared/hooks/useAuth';
 import { useTheme } from '@/shared/hooks/useTheme';
 import { Avatar, Button } from '@/shared/ui';
@@ -19,22 +18,8 @@ export function AppHeader({
   onOpenMobileMenu,
   onToggleCollapse,
 }: AppHeaderProps) {
-  const navigate = useNavigate();
-  const { user, clearSession } = useAuth();
+  const { user } = useAuth();
   const { resolvedTheme, toggleTheme } = useTheme();
-  const [isLoggingOut, setIsLoggingOut] = useState(false);
-
-  const handleLogout = async () => {
-    setIsLoggingOut(true);
-    try {
-      await authApi.logout();
-    } catch {
-      // Clear local session even if server logout fails
-    } finally {
-      clearSession();
-      navigate('/login', { replace: true });
-    }
-  };
 
   return (
     <header className="sticky top-0 z-30 flex h-16 shrink-0 items-center justify-between border-b border-border-default bg-bg-app px-4 sm:px-6">
@@ -95,16 +80,6 @@ export function AppHeader({
             </span>
           </Link>
         )}
-
-        <Button
-          variant="secondary"
-          size="sm"
-          isLoading={isLoggingOut}
-          onClick={handleLogout}
-          leftIcon={<LogOut className="size-4" strokeWidth={2} />}
-        >
-          <span className="hidden sm:inline">Sign out</span>
-        </Button>
       </div>
     </header>
   );

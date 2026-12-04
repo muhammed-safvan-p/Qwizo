@@ -1,12 +1,14 @@
 import { useState } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { AlertCircle, CheckCircle2, Eye, EyeOff, Lock } from 'lucide-react';
+import { AlertCircle, CheckCircle2, Eye, EyeOff, Info, Lock } from 'lucide-react';
 import { useForm } from 'react-hook-form';
+import type { AuthUser } from '@/features/auth/types/auth.types';
 import { useChangePassword } from '@/features/profile/hooks/useChangePassword';
 import {
   changePasswordSchema,
   type ChangePasswordFormValues,
 } from '@/features/profile/schemas/changePassword.schema';
+import { useAuth } from '@/shared/hooks/useAuth';
 import {
   Button,
   Card,
@@ -23,7 +25,14 @@ const SERVER_FIELDS = new Set<keyof ChangePasswordFormValues>([
   'confirmPassword',
 ]);
 
-export function ChangePasswordSection() {
+export interface ChangePasswordSectionProps {
+  authProvider?: AuthUser['authProvider'];
+}
+
+export function ChangePasswordSection({ authProvider }: ChangePasswordSectionProps) {
+  const { user } = useAuth();
+  const isGoogleUser = (authProvider ?? user?.authProvider) === 'google';
+
   const [showCurrent, setShowCurrent] = useState(false);
   const [showNew, setShowNew] = useState(false);
   const [showConfirm, setShowConfirm] = useState(false);
@@ -47,6 +56,7 @@ export function ChangePasswordSection() {
   });
 
   const onSubmit = async (data: ChangePasswordFormValues) => {
+    if (isGoogleUser) return;
     clearFeedback();
     const ok = await changePassword(data, ({ path, message }) => {
       if (SERVER_FIELDS.has(path as keyof ChangePasswordFormValues)) {
@@ -77,6 +87,18 @@ export function ChangePasswordSection() {
       </CardHeader>
 
       <CardContent className="flex flex-col gap-5 border-t border-border-default pt-5">
+        {isGoogleUser && (
+          <div
+            role="status"
+            className="flex items-start gap-2.5 rounded-md border border-border-default bg-neutral-50 p-3 text-sm text-text-secondary dark:bg-neutral-900/50"
+          >
+            <Info className="mt-0.5 size-4 shrink-0 text-primary-500" strokeWidth={2} />
+            <span>
+              You signed in with Google. Password management is handled through your Google account.
+            </span>
+          </div>
+        )}
+
         {errorMessage && (
           <div
             role="alert"
@@ -97,18 +119,24 @@ export function ChangePasswordSection() {
           </div>
         )}
 
-        <form className="flex flex-col gap-4" onSubmit={handleSubmit(onSubmit)} noValidate>
+        <form
+          className={`flex flex-col gap-4 ${isGoogleUser ? 'opacity-60' : ''}`}
+          onSubmit={handleSubmit(onSubmit)}
+          noValidate
+        >
           <Input
             label="Current Password"
             type={showCurrent ? 'text' : 'password'}
             placeholder="Enter current password"
             autoComplete="current-password"
+            disabled={isGoogleUser}
             rightIcon={
               <button
                 type="button"
+                disabled={isGoogleUser}
                 onClick={() => setShowCurrent((prev) => !prev)}
                 aria-label={showCurrent ? 'Hide password' : 'Show password'}
-                className="cursor-pointer text-neutral-400 transition-colors duration-150 hover:text-text-primary"
+                className="cursor-pointer text-neutral-400 transition-colors duration-150 hover:text-text-primary disabled:cursor-not-allowed"
               >
                 {showCurrent ? (
                   <EyeOff className="size-4" strokeWidth={2} />
@@ -128,12 +156,14 @@ export function ChangePasswordSection() {
               placeholder="Min. 8 characters"
               autoComplete="new-password"
               hint="Include uppercase, lowercase, and a number."
+              disabled={isGoogleUser}
               rightIcon={
                 <button
                   type="button"
+                  disabled={isGoogleUser}
                   onClick={() => setShowNew((prev) => !prev)}
                   aria-label={showNew ? 'Hide password' : 'Show password'}
-                  className="cursor-pointer text-neutral-400 transition-colors duration-150 hover:text-text-primary"
+                  className="cursor-pointer text-neutral-400 transition-colors duration-150 hover:text-text-primary disabled:cursor-not-allowed"
                 >
                   {showNew ? (
                     <EyeOff className="size-4" strokeWidth={2} />
@@ -151,12 +181,14 @@ export function ChangePasswordSection() {
               type={showConfirm ? 'text' : 'password'}
               placeholder="Repeat new password"
               autoComplete="new-password"
+              disabled={isGoogleUser}
               rightIcon={
                 <button
                   type="button"
+                  disabled={isGoogleUser}
                   onClick={() => setShowConfirm((prev) => !prev)}
                   aria-label={showConfirm ? 'Hide password' : 'Show password'}
-                  className="cursor-pointer text-neutral-400 transition-colors duration-150 hover:text-text-primary"
+                  className="cursor-pointer text-neutral-400 transition-colors duration-150 hover:text-text-primary disabled:cursor-not-allowed"
                 >
                   {showConfirm ? (
                     <EyeOff className="size-4" strokeWidth={2} />
@@ -171,7 +203,7 @@ export function ChangePasswordSection() {
           </div>
 
           <div className="flex justify-end pt-2">
-            <Button type="submit" isLoading={isSubmitting || isLoading}>
+            <Button type="submit" disabled={isGoogleUser} isLoading={isSubmitting || isLoading}>
               Update Password
             </Button>
           </div>
