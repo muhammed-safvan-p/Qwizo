@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { USER_MESSAGES } from '../../application/constants/userMessages';
 
 export const updateProfileSchema = z
   .object({
@@ -11,7 +12,7 @@ export const updateProfileSchema = z
     avatarUrl: z.string().url('Invalid avatar URL').nullable().optional(),
   })
   .refine((data) => data.fullName !== undefined || data.avatarUrl !== undefined, {
-    message: 'At least one field (fullName or avatarUrl) must be provided',
+    message: USER_MESSAGES.AT_LEAST_ONE_PROFILE_FIELD,
   });
 
 export type UpdateProfileInput = z.infer<typeof updateProfileSchema>;

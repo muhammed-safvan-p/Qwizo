@@ -1,20 +1,22 @@
 import type { Request, Response, NextFunction } from 'express';
-import type { UpdateUserProfileUseCase } from '../../application/use-cases/UpdateUserProfileUseCase.js';
-import { updateProfileSchema } from '../validators/updateProfile.validator.js';
-import { ApiResponse } from '../../../../shared/presentation/utils/ApiResponse.js';
-import { AppError } from '../../../../shared/errors/AppError.js';
-import { UserProfileMapper } from '../mappers/UserProfileMapper.js';
+import type { IUpdateUserProfileUseCase } from '../../application/ports/IUpdateUserProfileUseCase';
+import type { UpdateProfileInput } from '../validators/updateProfile.validator';
+import { ApiResponse } from '../../../../shared/presentation/utils/ApiResponse';
+import { AppError } from '../../../../shared/errors/AppError';
+import { UserProfileMapper } from '../mappers/UserProfileMapper';
+import { COMMON_MESSAGES } from '../../../../shared/constants/messages';
+import { USER_MESSAGES } from '../../application/constants/userMessages';
 
 export class UpdateUserProfileController {
-  constructor(private readonly updateUserProfileUseCase: UpdateUserProfileUseCase) {}
+  constructor(private readonly updateUserProfileUseCase: IUpdateUserProfileUseCase) {}
 
   handle = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
     try {
       if (!req.userId) {
-        throw AppError.unauthorized('User is not authenticated');
+        throw AppError.unauthorized(COMMON_MESSAGES.UNAUTHORIZED);
       }
 
-      const validated = updateProfileSchema.parse(req.body);
+      const validated = req.body as UpdateProfileInput;
 
       const result = await this.updateUserProfileUseCase.execute({
         userId: req.userId,
@@ -25,7 +27,7 @@ export class UpdateUserProfileController {
       ApiResponse.ok(
         res,
         { profile: UserProfileMapper.toResponse(result.user) },
-        'Profile updated successfully',
+        USER_MESSAGES.PROFILE_UPDATED,
       );
     } catch (error) {
       next(error);

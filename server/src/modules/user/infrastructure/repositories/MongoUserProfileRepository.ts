@@ -1,9 +1,6 @@
-import type { IUserProfileRepository } from '../../application/ports/IUserProfileRepository.js';
-import { User } from '../../../authentication/domain/entities/User.js';
-import {
-  type IUserDoc,
-  UserModel,
-} from '../../../authentication/infrastructure/models/User.model.js';
+import type { IUserProfileRepository } from '../../application/ports/IUserProfileRepository';
+import { User } from '../../../authentication/domain/entities/User';
+import { type IUserDoc, UserModel } from '../../../authentication/infrastructure/models/User.model';
 
 export class MongoUserProfileRepository implements IUserProfileRepository {
   async findById(id: string): Promise<User | null> {

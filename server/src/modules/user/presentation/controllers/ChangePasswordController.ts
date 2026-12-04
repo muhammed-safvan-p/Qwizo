@@ -1,19 +1,20 @@
 import type { Request, Response, NextFunction } from 'express';
-import type { ChangePasswordUseCase } from '../../application/use-cases/ChangePasswordUseCase.js';
-import { changePasswordSchema } from '../validators/changePassword.validator.js';
-import { ApiResponse } from '../../../../shared/presentation/utils/ApiResponse.js';
-import { AppError } from '../../../../shared/errors/AppError.js';
+import type { IChangePasswordUseCase } from '../../application/ports/IChangePasswordUseCase';
+import type { ChangePasswordInput } from '../validators/changePassword.validator';
+import { ApiResponse } from '../../../../shared/presentation/utils/ApiResponse';
+import { AppError } from '../../../../shared/errors/AppError';
+import { COMMON_MESSAGES } from '../../../../shared/constants/messages';
 
 export class ChangePasswordController {
-  constructor(private readonly changePasswordUseCase: ChangePasswordUseCase) {}
+  constructor(private readonly changePasswordUseCase: IChangePasswordUseCase) {}
 
   handle = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
     try {
       if (!req.userId) {
-        throw AppError.unauthorized('User is not authenticated');
+        throw AppError.unauthorized(COMMON_MESSAGES.UNAUTHORIZED);
       }
 
-      const validated = changePasswordSchema.parse(req.body);
+      const validated = req.body as ChangePasswordInput;
 
       const result = await this.changePasswordUseCase.execute({
         userId: req.userId,

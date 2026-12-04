@@ -1,4 +1,4 @@
-import type { User } from '../../../authentication/domain/entities/User.js';
+import type { User } from '../../../authentication/domain/entities/User';
 
 export interface UpdateUserProfileInputDto {
   userId: string;
