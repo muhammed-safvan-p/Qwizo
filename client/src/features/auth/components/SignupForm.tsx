@@ -3,7 +3,8 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { AlertCircle, Eye, EyeOff } from 'lucide-react';
 import { useForm } from 'react-hook-form';
 import { useNavigate } from 'react-router';
-// import { GoogleAuthButton } from '@/features/auth/components/GoogleAuthButton';
+import { GoogleAuthButton } from '@/features/auth/components/GoogleAuthButton';
+import { useGoogleAuth } from '@/features/auth/hooks/useGoogleAuth';
 import { useRegister } from '@/features/auth/hooks/useRegister';
 import { signupSchema, type SignupFormValues } from '@/features/auth/schemas/signup.schema';
 import { savePendingOtpSession } from '@/features/auth/utils/otpSessionStorage';
@@ -25,6 +26,7 @@ export function SignupForm({ onSwitchToLogin }: SignupFormProps) {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const { registerUser, isLoading, errorMessage } = useRegister();
+  const { triggerGoogleAuth, isGoogleLoading, googleError, clearGoogleError } = useGoogleAuth();
 
   const {
     register,
@@ -43,6 +45,7 @@ export function SignupForm({ onSwitchToLogin }: SignupFormProps) {
   });
 
   const onSubmit = async (data: SignupFormValues) => {
+    clearGoogleError();
     const payload = {
       fullName: data.fullName,
       email: data.email,
@@ -72,21 +75,24 @@ export function SignupForm({ onSwitchToLogin }: SignupFormProps) {
         <p className="text-sm text-text-muted">Start your AI-powered learning journey today.</p>
       </div>
 
-      {/* <GoogleAuthButton />
+      <GoogleAuthButton
+        onClick={triggerGoogleAuth}
+        disabled={isLoading || isSubmitting || isGoogleLoading}
+      />
 
       <div className="relative flex items-center py-1">
         <div className="h-px flex-1 bg-border-default" />
         <span className="px-3 text-xs font-medium text-text-muted uppercase">or</span>
         <div className="h-px flex-1 bg-border-default" />
-      </div> */}
+      </div>
 
-      {errorMessage && (
+      {(errorMessage || googleError) && (
         <div
           role="alert"
           className="flex items-start gap-2.5 rounded-md border border-danger-500/30 bg-red-50 p-3 text-sm text-red-700 dark:bg-red-950/40 dark:text-red-400"
         >
           <AlertCircle className="mt-0.5 size-4 shrink-0" strokeWidth={2} />
-          <span>{errorMessage}</span>
+          <span>{errorMessage || googleError}</span>
         </div>
       )}
 

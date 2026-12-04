@@ -38,6 +38,13 @@ export const authApi = {
     return data;
   },
 
+  async googleAuth(code: string): Promise<ApiSuccessResponse<LoginResponseData>> {
+    const { data } = await apiClient.post<ApiSuccessResponse<LoginResponseData>>('/auth/google', {
+      code,
+    });
+    return data;
+  },
+
   async refresh(): Promise<string | null> {
     return refreshAccessToken();
   },

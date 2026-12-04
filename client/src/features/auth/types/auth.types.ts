@@ -18,6 +18,7 @@ export interface AuthUser {
   name: string;
   email: string;
   role: UserRole;
+  authProvider: 'local' | 'google';
   avatarUrl: string | null;
   credits: UserCredits;
   createdAt: string;

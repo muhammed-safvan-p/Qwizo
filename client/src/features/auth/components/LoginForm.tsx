@@ -4,8 +4,9 @@ import { AlertCircle, CheckCircle2, Eye, EyeOff, Lock, Mail } from 'lucide-react
 import { useForm } from 'react-hook-form';
 import { useLocation, useNavigate } from 'react-router';
 import { z } from 'zod';
-// import { GoogleAuthButton } from '@/features/auth/components/GoogleAuthButton';
+import { GoogleAuthButton } from '@/features/auth/components/GoogleAuthButton';
 import { useForgotPassword } from '@/features/auth/hooks/useForgotPassword';
+import { useGoogleAuth } from '@/features/auth/hooks/useGoogleAuth';
 import { useLogin } from '@/features/auth/hooks/useLogin';
 import { loginSchema, type LoginFormValues } from '@/features/auth/schemas/login.schema';
 import { getHomeRouteForRole } from '@/features/auth/utils/getHomeRouteForRole';
@@ -31,6 +32,7 @@ export function LoginForm() {
   const resetSuccessBanner = locationState?.resetSuccessMessage ?? null;
 
   const { loginUser, isLoading, errorMessage, clearError } = useLogin();
+  const { triggerGoogleAuth, isGoogleLoading, googleError, clearGoogleError } = useGoogleAuth();
   const {
     sendResetLink,
     isSending,
@@ -73,6 +75,7 @@ export function LoginForm() {
 
   const onSubmit = async (data: LoginFormValues) => {
     clearError();
+    clearGoogleError();
     clearForgotFeedback();
 
     const loggedInUser = await loginUser(data, ({ path, message }) => {
@@ -89,7 +92,7 @@ export function LoginForm() {
     }
   };
 
-  const alertError = errorMessage || forgotError;
+  const alertError = errorMessage || googleError || forgotError;
   const alertSuccess = forgotSuccess || resetSuccessBanner;
 
   return (
@@ -99,15 +102,20 @@ export function LoginForm() {
         <p className="text-sm text-text-muted">Enter your details to access your dashboard.</p>
       </div>
 
-      {/* <GoogleAuthButton />
+      <GoogleAuthButton
+        onClick={() => {
+          clearError();
+          clearForgotFeedback();
+          triggerGoogleAuth();
+        }}
+        disabled={isLoading || isSubmitting || isGoogleLoading}
+      />
 
       <div className="relative flex items-center py-1">
         <div className="h-px flex-1 bg-border-default" />
-        <span className="px-3 text-xs font-medium text-text-muted uppercase">
-          or
-        </span>
+        <span className="px-3 text-xs font-medium text-text-muted uppercase">or</span>
         <div className="h-px flex-1 bg-border-default" />
-      </div> */}
+      </div>
 
       {alertError && (
         <div
