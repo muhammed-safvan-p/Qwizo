@@ -1,5 +1,5 @@
 import crypto from 'node:crypto';
-import type { IOTPGenerator } from '../../application/ports/IOTPGenerator.js';
+import type { IOTPGenerator } from '../../application/ports/IOTPGenerator';
 
 export class CryptoOtpGenerator implements IOTPGenerator {
   generate(length = 6): string {

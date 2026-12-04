@@ -1,6 +1,6 @@
 import jwt, { type SignOptions } from 'jsonwebtoken';
-import type { IJwtTokenGenerator, JwtPayload } from '../../application/ports/IJwtTokenGenerator.js';
-import { AppError } from '../../../../shared/errors/AppError.js';
+import type { IJwtTokenGenerator, JwtPayload } from '../../application/ports/IJwtTokenGenerator';
+import { AppError } from '../../../../shared/errors/AppError';
 
 export class JwtTokenGenerator implements IJwtTokenGenerator {
   private readonly accessSecret: string;

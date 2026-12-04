@@ -2,13 +2,13 @@ import mongoose, { type ClientSession } from 'mongoose';
 import type {
   ConsumeResetTokenParams,
   IPasswordResetTokenRepository,
-} from '../../application/ports/IPasswordResetTokenRepository.js';
-import { PasswordResetToken } from '../../domain/entities/PasswordResetToken.js';
+} from '../../application/ports/IPasswordResetTokenRepository';
+import { PasswordResetToken } from '../../domain/entities/PasswordResetToken';
 import {
   PasswordResetTokenModel,
   type IPasswordResetTokenDoc,
-} from '../models/PasswordResetToken.model.js';
-import { UserModel } from '../models/User.model.js';
+} from '../models/PasswordResetToken.model';
+import { UserModel } from '../models/User.model';
 
 export class MongoPasswordResetTokenRepository implements IPasswordResetTokenRepository {
   async create(token: PasswordResetToken): Promise<void> {

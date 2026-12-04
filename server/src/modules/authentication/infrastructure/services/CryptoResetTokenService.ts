@@ -1,5 +1,5 @@
 import crypto from 'node:crypto';
-import type { IResetTokenService } from '../../application/ports/IResetTokenService.js';
+import type { IResetTokenService } from '../../application/ports/IResetTokenService';
 
 export class CryptoResetTokenService implements IResetTokenService {
   generateRawToken(): string {

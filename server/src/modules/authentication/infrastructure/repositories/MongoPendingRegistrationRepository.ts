@@ -1,9 +1,9 @@
-import type { IPendingRegistrationRepository } from '../../application/ports/IPendingRegistrationRepository.js';
-import { PendingRegistration } from '../../domain/entities/PendingRegistration.js';
+import type { IPendingRegistrationRepository } from '../../application/ports/IPendingRegistrationRepository';
+import { PendingRegistration } from '../../domain/entities/PendingRegistration';
 import {
   type IPendingRegistrationDoc,
   PendingRegistrationModel,
-} from '../models/PendingRegistration.model.js';
+} from '../models/PendingRegistration.model';
 
 export class MongoPendingRegistrationRepository implements IPendingRegistrationRepository {
   async findById(id: string): Promise<PendingRegistration | null> {

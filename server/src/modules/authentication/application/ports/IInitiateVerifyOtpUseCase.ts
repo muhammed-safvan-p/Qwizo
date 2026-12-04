@@ -1,7 +1,4 @@
-import type { IUseCase } from '../../../../shared/application/IUseCase.js';
-import type {
-  InitiateVerifyOtpInput,
-  IntiateVerifyOtpOutput,
-} from '../dtos/InitiateVerifyOtpDto.js';
+import type { IUseCase } from '../../../../shared/application/IUseCase';
+import type { InitiateVerifyOtpInput, IntiateVerifyOtpOutput } from '../dtos/InitiateVerifyOtpDto';
 
 export type IInitiateVerifyOtpUseCase = IUseCase<InitiateVerifyOtpInput, IntiateVerifyOtpOutput>;

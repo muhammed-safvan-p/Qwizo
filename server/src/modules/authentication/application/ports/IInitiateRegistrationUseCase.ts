@@ -1,8 +1,8 @@
-import type { IUseCase } from '../../../../shared/application/IUseCase.js';
+import type { IUseCase } from '../../../../shared/application/IUseCase';
 import type {
   InitiateRegistrationInput,
   InitiateRegistrationOutput,
-} from '../dtos/InitiateRegistrationDto.js';
+} from '../dtos/InitiateRegistrationDto';
 
 export type IInitiateRegistrationUseCase = IUseCase<
   InitiateRegistrationInput,

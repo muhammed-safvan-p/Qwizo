@@ -1,8 +1,8 @@
-import type { IUseCase } from '../../../../shared/application/IUseCase.js';
+import type { IUseCase } from '../../../../shared/application/IUseCase';
 import type {
   VerifyResetTokenInputDto,
   VerifyResetTokenOutputDto,
-} from '../dtos/VerifyResetTokenDto.js';
+} from '../dtos/VerifyResetTokenDto';
 
 export type IVerifyResetTokenUseCase = IUseCase<
   VerifyResetTokenInputDto,

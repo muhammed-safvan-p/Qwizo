@@ -1,4 +1,4 @@
-import type { IUseCase } from '../../../../shared/application/IUseCase.js';
-import type { ResetPasswordInputDto, ResetPasswordOutputDto } from '../dtos/ResetPasswordDto.js';
+import type { IUseCase } from '../../../../shared/application/IUseCase';
+import type { ResetPasswordInputDto, ResetPasswordOutputDto } from '../dtos/ResetPasswordDto';
 
 export type IResetPasswordUseCase = IUseCase<ResetPasswordInputDto, ResetPasswordOutputDto>;

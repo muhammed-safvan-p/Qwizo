@@ -1,4 +1,4 @@
-import type { UserRole } from '../../domain/types/UserRole.js';
+import type { UserRole } from '../../domain/types/UserRole';
 
 export interface JwtPayload {
   userId: string;

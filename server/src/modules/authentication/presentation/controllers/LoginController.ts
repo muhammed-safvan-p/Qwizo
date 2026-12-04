@@ -1,16 +1,17 @@
 import type { Request, Response, NextFunction } from 'express';
-import type { LoginUseCase } from '../../application/use-cases/LoginUseCase.js';
+import type { ILoginUseCase } from '../../application/ports/ILoginUseCase';
 
-import { loginSchema } from '../validators/login.validator.js';
-import { ApiResponse } from '../../../../shared/presentation/utils/ApiResponse.js';
-import { UserMapper } from '../mappers/UserMapper.js';
+import type { LoginInput } from '../validators/login.validator';
+import { ApiResponse } from '../../../../shared/presentation/utils/ApiResponse';
+import { UserMapper } from '../mappers/UserMapper';
+import { API_BASE_ROUTES } from '../../../../shared/presentation/constants/apiRoutes';
 
 export class LoginController {
-  constructor(private readonly loginUseCase: LoginUseCase) {}
+  constructor(private readonly loginUseCase: ILoginUseCase) {}
 
   handle = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
     try {
-      const validated = loginSchema.parse(req.body);
+      const validated = req.body as LoginInput;
 
       const result = await this.loginUseCase.execute(validated);
 
@@ -18,7 +19,7 @@ export class LoginController {
         httpOnly: true,
         secure: true,
         sameSite: 'strict',
-        path: '/api/auth',
+        path: API_BASE_ROUTES.AUTH,
         maxAge: 1000 * 60 * 60 * 24 * 7, // 7 days
       });
 

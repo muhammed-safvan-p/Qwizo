@@ -1,6 +1,6 @@
-import type { IUserRepository } from '../../application/ports/IUserRepository.js';
-import { User } from '../../domain/entities/User.js';
-import { type IUserDoc, UserModel } from '../models/User.model.js';
+import type { IUserRepository } from '../../application/ports/IUserRepository';
+import { User } from '../../domain/entities/User';
+import { type IUserDoc, UserModel } from '../models/User.model';
 
 export class MongoUserRepository implements IUserRepository {
   async findById(id: string): Promise<User | null> {

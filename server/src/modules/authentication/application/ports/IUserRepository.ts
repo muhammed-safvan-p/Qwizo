@@ -1,4 +1,4 @@
-import type { User } from '../../domain/entities/User.js';
+import type { User } from '../../domain/entities/User';
 
 export interface IUserRepository {
   findById(id: string): Promise<User | null>;

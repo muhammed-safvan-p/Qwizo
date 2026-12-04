@@ -1,11 +1,12 @@
-import { AppError } from '../../../../shared/errors/AppError.js';
+import { AppError } from '../../../../shared/errors/AppError';
+import { AUTH_MESSAGES } from '../constants/authMessages';
 import type {
   VerifyResetTokenInputDto,
   VerifyResetTokenOutputDto,
-} from '../dtos/VerifyResetTokenDto.js';
-import type { IPasswordResetTokenRepository } from '../ports/IPasswordResetTokenRepository.js';
-import type { IResetTokenService } from '../ports/IResetTokenService.js';
-import type { IVerifyResetTokenUseCase } from '../ports/IVerifyResetTokenUseCase.js';
+} from '../dtos/VerifyResetTokenDto';
+import type { IPasswordResetTokenRepository } from '../ports/IPasswordResetTokenRepository';
+import type { IResetTokenService } from '../ports/IResetTokenService';
+import type { IVerifyResetTokenUseCase } from '../ports/IVerifyResetTokenUseCase';
 
 export class VerifyResetTokenUseCase implements IVerifyResetTokenUseCase {
   constructor(
@@ -18,12 +19,12 @@ export class VerifyResetTokenUseCase implements IVerifyResetTokenUseCase {
     const resetToken = await this.passwordResetTokenRepo.findByTokenHash(tokenHash);
 
     if (!resetToken || resetToken.isUsed() || resetToken.isExpired()) {
-      throw AppError.badRequest('Invalid or expired password reset token');
+      throw AppError.badRequest(AUTH_MESSAGES.INVALID_OR_EXPIRED_RESET_TOKEN);
     }
 
     return {
       valid: true,
-      message: 'Password reset token is valid',
+      message: AUTH_MESSAGES.RESET_TOKEN_VALID,
     };
   }
 }

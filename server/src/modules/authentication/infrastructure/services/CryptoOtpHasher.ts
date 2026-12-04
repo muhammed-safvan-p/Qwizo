@@ -1,6 +1,6 @@
 import crypto from 'node:crypto';
-import type { IOTPHasher } from '../../application/ports/IOTPHasher.js';
-import { AppError } from '../../../../shared/errors/AppError.js';
+import type { IOTPHasher } from '../../application/ports/IOTPHasher';
+import { AppError } from '../../../../shared/errors/AppError';
 
 export class CryptoOtpHasher implements IOTPHasher {
   constructor(private readonly secret: string = process.env.OTP_SECRET ?? '') {

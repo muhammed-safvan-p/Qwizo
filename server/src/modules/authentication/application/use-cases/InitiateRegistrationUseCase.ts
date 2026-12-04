@@ -1,17 +1,18 @@
-import { AppError } from '../../../../shared/errors/AppError.js';
-import { PendingRegistration } from '../../domain/entities/PendingRegistration.js';
-import type { IUserRepository } from '../ports/IUserRepository.js';
-import type { IPendingRegistrationRepository } from '../ports/IPendingRegistrationRepository.js';
-import type { IPasswordHasher } from '../ports/IPasswordHasher.js';
-import type { IOTPGenerator } from '../ports/IOTPGenerator.js';
-import type { IOTPHasher } from '../ports/IOTPHasher.js';
-import type { IEmailService } from '../ports/IEmailService.js';
-import type { IIdGenerator } from '../ports/IIdGenerator.js';
-import type { IInitiateRegistrationUseCase } from '../ports/IInitiateRegistrationUseCase.js';
+import { AppError } from '../../../../shared/errors/AppError';
+import { AUTH_MESSAGES } from '../constants/authMessages';
+import { PendingRegistration } from '../../domain/entities/PendingRegistration';
+import type { IUserRepository } from '../ports/IUserRepository';
+import type { IPendingRegistrationRepository } from '../ports/IPendingRegistrationRepository';
+import type { IPasswordHasher } from '../ports/IPasswordHasher';
+import type { IOTPGenerator } from '../ports/IOTPGenerator';
+import type { IOTPHasher } from '../ports/IOTPHasher';
+import type { IEmailService } from '../ports/IEmailService';
+import type { IIdGenerator } from '../ports/IIdGenerator';
+import type { IInitiateRegistrationUseCase } from '../ports/IInitiateRegistrationUseCase';
 import type {
   InitiateRegistrationInput,
   InitiateRegistrationOutput,
-} from '../dtos/InitiateRegistrationDto.js';
+} from '../dtos/InitiateRegistrationDto';
 
 export class InitiateRegistrationUseCase implements IInitiateRegistrationUseCase {
   constructor(
@@ -30,7 +31,7 @@ export class InitiateRegistrationUseCase implements IInitiateRegistrationUseCase
 
     const userExists = await this.userRepo.findByEmail(email);
     if (userExists) {
-      throw AppError.conflict('A user with this email already exists');
+      throw AppError.conflict(AUTH_MESSAGES.EMAIL_ALREADY_EXISTS);
     }
 
     const existingPending = await this.pendingRegistrationRepo.findByEmail(email);
@@ -56,7 +57,7 @@ export class InitiateRegistrationUseCase implements IInitiateRegistrationUseCase
 
       return {
         email,
-        message: 'Verification code sent to your email',
+        message: AUTH_MESSAGES.VERIFICATION_CODE_SENT,
         expiresInSeconds: 600,
       };
     }

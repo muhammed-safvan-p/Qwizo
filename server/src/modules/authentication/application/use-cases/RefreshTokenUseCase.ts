@@ -1,9 +1,11 @@
-import type { IJwtTokenGenerator } from '../ports/IJwtTokenGenerator.js';
-import type { IUserRepository } from '../ports/IUserRepository.js';
-import type { RefreshTokenInputDto, RefreshTokenOutputDto } from '../dtos/RefreshTokenDto.js';
-import { AppError } from '../../../../shared/errors/AppError.js';
+import type { IRefreshTokenUseCase } from '../ports/IRefreshTokenUseCase';
+import type { IJwtTokenGenerator } from '../ports/IJwtTokenGenerator';
+import type { IUserRepository } from '../ports/IUserRepository';
+import type { RefreshTokenInputDto, RefreshTokenOutputDto } from '../dtos/RefreshTokenDto';
+import { AppError } from '../../../../shared/errors/AppError';
+import { AUTH_MESSAGES } from '../constants/authMessages';
 
-export class RefreshTokenUseCase {
+export class RefreshTokenUseCase implements IRefreshTokenUseCase {
   constructor(
     private readonly jwtTokenGenerator: IJwtTokenGenerator,
     private readonly userRepository: IUserRepository,
@@ -14,7 +16,7 @@ export class RefreshTokenUseCase {
 
     const user = await this.userRepository.findById(payload.userId);
     if (!user) {
-      throw AppError.unauthorized('User no longer exists');
+      throw AppError.unauthorized(AUTH_MESSAGES.USER_NO_LONGER_EXISTS);
     }
 
     const tokenPayload = { userId: user.id, role: user.role };

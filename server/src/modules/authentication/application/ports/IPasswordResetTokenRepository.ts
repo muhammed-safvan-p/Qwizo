@@ -1,4 +1,4 @@
-import type { PasswordResetToken } from '../../domain/entities/PasswordResetToken.js';
+import type { PasswordResetToken } from '../../domain/entities/PasswordResetToken';
 
 export interface ConsumeResetTokenParams {
   tokenHash: string;

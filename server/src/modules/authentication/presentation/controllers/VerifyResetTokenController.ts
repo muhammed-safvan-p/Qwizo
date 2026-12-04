@@ -1,14 +1,14 @@
 import type { NextFunction, Request, Response } from 'express';
-import { ApiResponse } from '../../../../shared/presentation/utils/ApiResponse.js';
-import type { IVerifyResetTokenUseCase } from '../../application/ports/IVerifyResetTokenUseCase.js';
-import { verifyResetTokenQuerySchema } from '../validators/verifyResetToken.validator.js';
+import { ApiResponse } from '../../../../shared/presentation/utils/ApiResponse';
+import type { IVerifyResetTokenUseCase } from '../../application/ports/IVerifyResetTokenUseCase';
+import type { VerifyResetTokenQueryInput } from '../validators/verifyResetToken.validator';
 
 export class VerifyResetTokenController {
   constructor(private readonly verifyResetTokenUseCase: IVerifyResetTokenUseCase) {}
 
   handle = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
     try {
-      const validated = verifyResetTokenQuerySchema.parse(req.query);
+      const validated = req.validated?.query as VerifyResetTokenQueryInput;
       const result = await this.verifyResetTokenUseCase.execute({
         token: validated.token,
       });

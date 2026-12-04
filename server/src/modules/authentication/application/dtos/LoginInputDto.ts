@@ -1,4 +1,4 @@
-import { User } from '../../../authentication/domain/entities/User.js';
+import { User } from '../../../authentication/domain/entities/User';
 
 export interface LoginInputDto {
   email: string;

@@ -1,14 +1,15 @@
 import type { NextFunction, Request, Response } from 'express';
-import { ApiResponse } from '../../../../shared/presentation/utils/ApiResponse.js';
-import type { IResetPasswordUseCase } from '../../application/ports/IResetPasswordUseCase.js';
-import { resetPasswordSchema } from '../validators/resetPassword.validator.js';
+import { ApiResponse } from '../../../../shared/presentation/utils/ApiResponse';
+import type { IResetPasswordUseCase } from '../../application/ports/IResetPasswordUseCase';
+import type { ResetPasswordInput } from '../validators/resetPassword.validator';
+import { API_BASE_ROUTES } from '../../../../shared/presentation/constants/apiRoutes';
 
 export class ResetPasswordController {
   constructor(private readonly resetPasswordUseCase: IResetPasswordUseCase) {}
 
   handle = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
     try {
-      const validated = resetPasswordSchema.parse(req.body);
+      const validated = req.body as ResetPasswordInput;
       const result = await this.resetPasswordUseCase.execute({
         token: validated.token,
         newPassword: validated.newPassword,
@@ -18,7 +19,7 @@ export class ResetPasswordController {
         httpOnly: true,
         secure: true,
         sameSite: 'strict',
-        path: '/api/auth',
+        path: API_BASE_ROUTES.AUTH,
       });
 
       ApiResponse.ok(res, null, result.message);

@@ -1,5 +1,5 @@
 import { Resend } from 'resend';
-import type { IEmailService } from '../../application/ports/IEmailService.js';
+import type { IEmailService } from '../../application/ports/IEmailService';
 
 export class ResendEmailService implements IEmailService {
   private resend: Resend | null = null;

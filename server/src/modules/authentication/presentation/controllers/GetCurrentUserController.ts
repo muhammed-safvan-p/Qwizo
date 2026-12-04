@@ -1,16 +1,18 @@
 import type { Request, Response, NextFunction } from 'express';
-import type { GetCurrentUserUseCase } from '../../application/use-cases/GetCurrentUserUseCase.js';
-import { ApiResponse } from '../../../../shared/presentation/utils/ApiResponse.js';
-import { UserMapper } from '../mappers/UserMapper.js';
-import { AppError } from '../../../../shared/errors/AppError.js';
+import type { IGetCurrentUserUseCase } from '../../application/ports/IGetCurrentUserUseCase';
+import { ApiResponse } from '../../../../shared/presentation/utils/ApiResponse';
+import { UserMapper } from '../mappers/UserMapper';
+import { AppError } from '../../../../shared/errors/AppError';
+import { COMMON_MESSAGES } from '../../../../shared/constants/messages';
+import { AUTH_MESSAGES } from '../../application/constants/authMessages';
 
 export class GetCurrentUserController {
-  constructor(private readonly getCurrentUserUseCase: GetCurrentUserUseCase) {}
+  constructor(private readonly getCurrentUserUseCase: IGetCurrentUserUseCase) {}
 
   handle = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
     try {
       if (!req.userId) {
-        throw AppError.unauthorized('User is not authenticated');
+        throw AppError.unauthorized(COMMON_MESSAGES.UNAUTHORIZED);
       }
 
       const result = await this.getCurrentUserUseCase.execute({ userId: req.userId });
@@ -20,7 +22,7 @@ export class GetCurrentUserController {
         {
           user: UserMapper.toResponse(result.user),
         },
-        'User profile retrieved successfully',
+        AUTH_MESSAGES.PROFILE_RETRIEVED,
       );
     } catch (error) {
       next(error);

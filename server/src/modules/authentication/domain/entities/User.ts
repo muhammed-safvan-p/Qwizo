@@ -1,4 +1,4 @@
-import type { UserRole } from '../types/UserRole.js';
+import type { UserRole } from '../types/UserRole';
 
 export interface UserCredits {
   balance: number;
@@ -34,6 +34,7 @@ export class User {
     email: string;
     passwordHash: string | null;
     role?: UserRole;
+    avatarUrl?: string | null;
     authProvider?: 'local' | 'google';
   }): User {
     const now = new Date();
@@ -43,7 +44,7 @@ export class User {
       email: params.email.toLowerCase().trim(),
       passwordHash: params.passwordHash,
       role: params.role ?? 'USER',
-      avatarUrl: null,
+      avatarUrl: params.avatarUrl ?? null,
       isSuspended: false,
       authProvider: params.authProvider ?? 'local',
       credits: { balance: 0, reserved: 0, lifetimeEarned: 0, lifetimeSpent: 0 },

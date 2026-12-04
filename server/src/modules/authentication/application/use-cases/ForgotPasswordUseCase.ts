@@ -1,14 +1,12 @@
-import { PasswordResetToken } from '../../domain/entities/PasswordResetToken.js';
-import type { ForgotPasswordInputDto, ForgotPasswordOutputDto } from '../dtos/ForgotPasswordDto.js';
-import type { IEmailService } from '../ports/IEmailService.js';
-import type { IForgotPasswordUseCase } from '../ports/IForgotPasswordUseCase.js';
-import type { IIdGenerator } from '../ports/IIdGenerator.js';
-import type { IPasswordResetTokenRepository } from '../ports/IPasswordResetTokenRepository.js';
-import type { IResetTokenService } from '../ports/IResetTokenService.js';
-import type { IUserRepository } from '../ports/IUserRepository.js';
-
-const GENERIC_SUCCESS_MESSAGE =
-  'If an account with that email exists, a password reset link has been sent.';
+import { PasswordResetToken } from '../../domain/entities/PasswordResetToken';
+import type { ForgotPasswordInputDto, ForgotPasswordOutputDto } from '../dtos/ForgotPasswordDto';
+import type { IEmailService } from '../ports/IEmailService';
+import type { IForgotPasswordUseCase } from '../ports/IForgotPasswordUseCase';
+import type { IIdGenerator } from '../ports/IIdGenerator';
+import type { IPasswordResetTokenRepository } from '../ports/IPasswordResetTokenRepository';
+import type { IResetTokenService } from '../ports/IResetTokenService';
+import type { IUserRepository } from '../ports/IUserRepository';
+import { AUTH_MESSAGES } from '../constants/authMessages';
 
 export class ForgotPasswordUseCase implements IForgotPasswordUseCase {
   constructor(
@@ -25,8 +23,16 @@ export class ForgotPasswordUseCase implements IForgotPasswordUseCase {
     const email = input.email.toLowerCase().trim();
     const user = await this.userRepository.findByEmail(email);
 
-    if (!user || user.isSuspended || user.authProvider !== 'local') {
-      return { message: GENERIC_SUCCESS_MESSAGE };
+    if (!user) {
+      return { message: AUTH_MESSAGES.FORGOT_PASSWORD_INVALID_EMAIL };
+    }
+
+    if (user.isSuspended) {
+      return { message: AUTH_MESSAGES.FORGOT_PASSWORD_SUSPENDED };
+    }
+
+    if (user.authProvider === 'google') {
+      return { message: AUTH_MESSAGES.FORGOT_PASSWORD_GOOGLE_ONLY };
     }
 
     const now = new Date();
@@ -50,6 +56,6 @@ export class ForgotPasswordUseCase implements IForgotPasswordUseCase {
 
     await this.emailService.sendPasswordResetLink(user.email, user.name, resetLink);
 
-    return { message: GENERIC_SUCCESS_MESSAGE };
+    return { message: AUTH_MESSAGES.FORGOT_PASSWORD_EMAIL_SENT };
   }
 }

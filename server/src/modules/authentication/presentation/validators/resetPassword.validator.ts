@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { COMMON_MESSAGES } from '../../../../shared/constants/messages';
 
 export const resetPasswordSchema = z
   .object({
@@ -12,7 +13,7 @@ export const resetPasswordSchema = z
     confirmPassword: z.string().min(1, 'Confirm password is required'),
   })
   .refine((data) => data.newPassword === data.confirmPassword, {
-    message: 'Passwords do not match',
+    message: COMMON_MESSAGES.PASSWORDS_DO_NOT_MATCH,
     path: ['confirmPassword'],
   });
 

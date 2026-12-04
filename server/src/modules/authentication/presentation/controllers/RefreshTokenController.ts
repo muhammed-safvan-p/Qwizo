@@ -1,16 +1,18 @@
 import type { Request, Response, NextFunction } from 'express';
-import type { RefreshTokenUseCase } from '../../application/use-cases/RefreshTokenUseCase.js';
-import { ApiResponse } from '../../../../shared/presentation/utils/ApiResponse.js';
-import { AppError } from '../../../../shared/errors/AppError.js';
+import type { IRefreshTokenUseCase } from '../../application/ports/IRefreshTokenUseCase';
+import { ApiResponse } from '../../../../shared/presentation/utils/ApiResponse';
+import { AppError } from '../../../../shared/errors/AppError';
+import { API_BASE_ROUTES } from '../../../../shared/presentation/constants/apiRoutes';
+import { AUTH_MESSAGES } from '../../application/constants/authMessages';
 
 export class RefreshTokenController {
-  constructor(private readonly refreshTokenUseCase: RefreshTokenUseCase) {}
+  constructor(private readonly refreshTokenUseCase: IRefreshTokenUseCase) {}
 
   handle = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
     try {
       const refreshToken = req.cookies?.['refresh-token'] as string | undefined;
       if (!refreshToken) {
-        throw AppError.unauthorized('Refresh token is required');
+        throw AppError.unauthorized(AUTH_MESSAGES.REFRESH_TOKEN_REQUIRED);
       }
 
       const result = await this.refreshTokenUseCase.execute({ refreshToken });
@@ -19,15 +21,11 @@ export class RefreshTokenController {
         httpOnly: true,
         secure: true,
         sameSite: 'strict',
-        path: '/api/auth',
+        path: API_BASE_ROUTES.AUTH,
         maxAge: 1000 * 60 * 60 * 24 * 7, // 7 days
       });
 
-      ApiResponse.ok(
-        res,
-        { accessToken: result.accessToken },
-        'Access token refreshed successfully',
-      );
+      ApiResponse.ok(res, { accessToken: result.accessToken }, AUTH_MESSAGES.TOKEN_REFRESHED);
     } catch (error) {
       next(error);
     }

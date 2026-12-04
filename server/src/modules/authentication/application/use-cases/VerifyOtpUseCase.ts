@@ -1,16 +1,14 @@
-import { User } from '../../domain/entities/User.js';
+import { User } from '../../domain/entities/User';
 
-import type { IPendingRegistrationRepository } from '../ports/IPendingRegistrationRepository.js';
-import type { IUserRepository } from '../ports/IUserRepository.js';
-import type { IOTPHasher } from '../ports/IOTPHasher.js';
-import type { IIdGenerator } from '../ports/IIdGenerator.js';
-import type { IJwtTokenGenerator } from '../ports/IJwtTokenGenerator.js';
-import type {
-  InitiateVerifyOtpInput,
-  IntiateVerifyOtpOutput,
-} from '../dtos/InitiateVerifyOtpDto.js';
+import type { IPendingRegistrationRepository } from '../ports/IPendingRegistrationRepository';
+import type { IUserRepository } from '../ports/IUserRepository';
+import type { IOTPHasher } from '../ports/IOTPHasher';
+import type { IIdGenerator } from '../ports/IIdGenerator';
+import type { IJwtTokenGenerator } from '../ports/IJwtTokenGenerator';
+import type { InitiateVerifyOtpInput, IntiateVerifyOtpOutput } from '../dtos/InitiateVerifyOtpDto';
 
-import { AppError } from '../../../../shared/errors/AppError.js';
+import { AppError } from '../../../../shared/errors/AppError';
+import { AUTH_MESSAGES } from '../constants/authMessages';
 
 export class VerifyOtpUseCase {
   constructor(
@@ -27,17 +25,17 @@ export class VerifyOtpUseCase {
 
     const pendingReg = await this.pendingRegistrationRepo.findByEmail(email);
     if (!pendingReg) {
-      throw AppError.notFound('Registration is not found');
+      throw AppError.notFound(AUTH_MESSAGES.REGISTRATION_NOT_FOUND);
     }
 
     if (pendingReg.isOtpExpired()) {
       await this.pendingRegistrationRepo.deleteByEmail(email);
-      throw AppError.badRequest('OTP has been expired');
+      throw AppError.badRequest(AUTH_MESSAGES.OTP_EXPIRED);
     }
 
     if (pendingReg.isMaxAttemptsExceeded()) {
       await this.pendingRegistrationRepo.deleteByEmail(email);
-      throw AppError.badRequest('Max attempts reached');
+      throw AppError.badRequest(AUTH_MESSAGES.OTP_MAX_ATTEMPTS);
     }
 
     const isOtpValid = this.otpHasher.compare(otp, pendingReg.otpHash);
@@ -46,10 +44,10 @@ export class VerifyOtpUseCase {
       await this.pendingRegistrationRepo.update(pendingReg);
 
       if (pendingReg.isMaxAttemptsExceeded()) {
-        throw AppError.badRequest('Max attempts reached. Please request a new OTP.');
+        throw AppError.badRequest(AUTH_MESSAGES.OTP_MAX_ATTEMPTS_RETRY);
       }
 
-      throw AppError.unauthorized('Invalid Otp');
+      throw AppError.unauthorized(AUTH_MESSAGES.INVALID_OTP);
     }
 
     // valid
@@ -78,7 +76,7 @@ export class VerifyOtpUseCase {
       accessToken,
       refreshToken,
       user,
-      message: 'Account Verified Successfully',
+      message: AUTH_MESSAGES.ACCOUNT_VERIFIED,
     };
   }
 }

@@ -1,13 +1,16 @@
-import { User } from '../../domain/entities/User.js';
+import { User } from '../../domain/entities/User';
 
-import type { IUserRepository } from '../ports/IUserRepository.js';
-import type { IPasswordHasher } from '../../application/ports/IPasswordHasher.js';
-import type { IJwtTokenGenerator } from '../ports/IJwtTokenGenerator.js';
-import type { LoginInputDto, LoginOutputDto } from '../dtos/LoginInputDto.js';
+import type { ILoginUseCase } from '../ports/ILoginUseCase';
+import type { IUserRepository } from '../ports/IUserRepository';
+import type { IPasswordHasher } from '../../application/ports/IPasswordHasher';
+import type { IJwtTokenGenerator } from '../ports/IJwtTokenGenerator';
+import type { LoginInputDto, LoginOutputDto } from '../dtos/LoginInputDto';
 
-import { AppError } from '../../../../shared/errors/AppError.js';
+import { AppError } from '../../../../shared/errors/AppError';
+import { COMMON_MESSAGES } from '../../../../shared/constants/messages';
+import { AUTH_MESSAGES } from '../constants/authMessages';
 
-export class LoginUseCase {
+export class LoginUseCase implements ILoginUseCase {
   constructor(
     private readonly userRepository: IUserRepository,
     private readonly passwordHasher: IPasswordHasher,
@@ -17,16 +20,16 @@ export class LoginUseCase {
   async execute(input: LoginInputDto): Promise<LoginOutputDto> {
     const user = await this.userRepository.findByEmail(input.email);
     if (!user) {
-      throw AppError.notFound('User not found');
+      throw AppError.notFound(COMMON_MESSAGES.USER_NOT_FOUND);
     }
 
     if (!user.passwordHash) {
-      throw AppError.unauthorized('Invalid credentials');
+      throw AppError.unauthorized(AUTH_MESSAGES.INVALID_CREDENTIALS);
     }
 
     const isMatch = await this.passwordHasher.compare(input.password, user.passwordHash);
     if (!isMatch) {
-      throw AppError.unauthorized('Invalid credentials');
+      throw AppError.unauthorized(AUTH_MESSAGES.INVALID_CREDENTIALS);
     }
 
     const accessToken = await this.jwtTokenGenerator.generateAccessToken({
@@ -42,7 +45,7 @@ export class LoginUseCase {
       user,
       accessToken,
       refreshToken,
-      message: 'Login successfull',
+      message: AUTH_MESSAGES.LOGIN_SUCCESS,
     };
   }
 }
