@@ -1,10 +1,7 @@
-import type { IAdminUserRepository } from '../../application/ports/IAdminUserRepository.js';
-import type { GetUsersListInputDto } from '../../application/dtos/AdminUserDto.js';
-import { User } from '../../../authentication/domain/entities/User.js';
-import {
-  type IUserDoc,
-  UserModel,
-} from '../../../authentication/infrastructure/models/User.model.js';
+import type { IAdminUserRepository } from '../../application/ports/IAdminUserRepository';
+import type { GetUsersListInputDto } from '../../application/dtos/AdminUserDto';
+import { User } from '../../../authentication/domain/entities/User';
+import { type IUserDoc, UserModel } from '../../../authentication/infrastructure/models/User.model';
 
 const escapeRegex = (value: string): string => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 

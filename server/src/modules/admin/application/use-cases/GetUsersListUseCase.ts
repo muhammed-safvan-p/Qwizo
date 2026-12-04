@@ -1,7 +1,8 @@
-import type { IAdminUserRepository } from '../ports/IAdminUserRepository.js';
-import type { GetUsersListInputDto, GetUsersListOutputDto } from '../dtos/AdminUserDto.js';
+import type { IGetUsersListUseCase } from '../ports/IGetUsersListUseCase';
+import type { IAdminUserRepository } from '../ports/IAdminUserRepository';
+import type { GetUsersListInputDto, GetUsersListOutputDto } from '../dtos/AdminUserDto';
 
-export class GetUsersListUseCase {
+export class GetUsersListUseCase implements IGetUsersListUseCase {
   constructor(private readonly adminUserRepository: IAdminUserRepository) {}
 
   async execute(input: GetUsersListInputDto): Promise<GetUsersListOutputDto> {

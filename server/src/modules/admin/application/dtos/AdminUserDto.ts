@@ -1,5 +1,5 @@
-import type { User, UserCredits } from '../../../authentication/domain/entities/User.js';
-import type { UserRole } from '../../../authentication/domain/types/UserRole.js';
+import type { User, UserCredits } from '../../../authentication/domain/entities/User';
+import type { UserRole } from '../../../authentication/domain/types/UserRole';
 
 export interface GetUsersListInputDto {
   page: number;

@@ -1,5 +1,5 @@
-import type { User } from '../../../authentication/domain/entities/User.js';
-import type { AdminUserResponseDto } from '../../application/dtos/AdminUserDto.js';
+import type { User } from '../../../authentication/domain/entities/User';
+import type { AdminUserResponseDto } from '../../application/dtos/AdminUserDto';
 
 export class AdminUserMapper {
   static toResponse(user: User): AdminUserResponseDto {

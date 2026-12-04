@@ -1,12 +1,9 @@
-import { MongoAdminUserRepository } from './infrastructure/repositories/MongoAdminUserRepository.js';
-import { GetUsersListUseCase } from './application/use-cases/GetUsersListUseCase.js';
-import { GetUserByIdUseCase } from './application/use-cases/GetUserByIdUseCase.js';
-import { GetUsersListController } from './presentation/controllers/GetUsersListController.js';
-import { GetUserByIdController } from './presentation/controllers/GetUserByIdController.js';
-import {
-  authenticateMiddleware,
-  authorizeRole,
-} from '../authentication/authentication.container.js';
+import { MongoAdminUserRepository } from './infrastructure/repositories/MongoAdminUserRepository';
+import { GetUsersListUseCase } from './application/use-cases/GetUsersListUseCase';
+import { GetUserByIdUseCase } from './application/use-cases/GetUserByIdUseCase';
+import { GetUsersListController } from './presentation/controllers/GetUsersListController';
+import { GetUserByIdController } from './presentation/controllers/GetUserByIdController';
+import { authenticateMiddleware, authorizeRole } from '../authentication/authentication.module';
 
 // adapters & services
 const adminUserRepo = new MongoAdminUserRepository();
