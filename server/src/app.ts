@@ -7,6 +7,7 @@ import { errorHandler } from './shared/presentation/middlewares/errorHandler';
 import authRouter from './modules/authentication/presentation/routes/auth.routes';
 import userRouter from './modules/user/presentation/routes/user.routes';
 import adminRouter from './modules/admin/presentation/routes/admin.routes';
+import adminCreditRouter from './modules/credit/presentation/routes/adminCredit.routes';
 import { API_BASE_ROUTES } from './shared/presentation/constants/apiRoutes';
 import { COMMON_MESSAGES } from './shared/constants/messages';
 
@@ -35,6 +36,7 @@ app.use(API_BASE_ROUTES.USERS, userRouter);
 
 // Admin routes
 app.use(API_BASE_ROUTES.ADMIN, adminRouter);
+app.use(API_BASE_ROUTES.ADMIN, adminCreditRouter);
 
 // 404 handler for undefined routes
 app.use(notFoundHandler);

@@ -17,6 +17,8 @@ const WorkspacePlaceholderPage = lazy(
 );
 const AdminDashboardPage = lazy(() => import('@/features/admin/pages/AdminDashboardPage'));
 const AdminUsersPage = lazy(() => import('@/features/admin/pages/AdminUsersPage'));
+const AdminCreditsPage = lazy(() => import('@/features/credits/pages/AdminCreditsPage'));
+const AdminCreditConfigPage = lazy(() => import('@/features/credits/pages/AdminCreditConfigPage'));
 const DesignSystemPage = lazy(() => import('@/features/design-system/pages/DesignSystemPage'));
 
 function RouteFallback() {
@@ -140,17 +142,8 @@ export function AppRouter() {
           >
             <Route path="/admin/dashboard" element={<AdminDashboardPage />} />
             <Route path="/admin/users" element={<AdminUsersPage />} />
-            <Route
-              path="/admin/credits"
-              element={
-                <WorkspacePlaceholderPage
-                  title="Credit & Revenue"
-                  description="Monitor AI credit purchases, usage, and platform revenue."
-                  backTo="/admin/dashboard"
-                  backLabel="Back to Overview"
-                />
-              }
-            />
+            <Route path="/admin/credits" element={<AdminCreditsPage />} />
+            <Route path="/admin/credits/config" element={<AdminCreditConfigPage />} />
             <Route
               path="/admin/ai-gateway"
               element={
