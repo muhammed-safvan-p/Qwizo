@@ -17,10 +17,10 @@ export class UpdateCreditRulesUseCase implements IUpdateCreditRulesUseCase {
     for (const [rawKey, cost] of Object.entries(rules)) {
       const key = rawKey.trim();
       if (!key) {
-        throw AppError.badRequest('Credit rule activity key cannot be empty');
+        throw AppError.badRequest(CREDIT_MESSAGES.CREDIT_RULE_KEY_REQUIRED);
       }
       if (!Number.isInteger(cost) || cost < 0) {
-        throw AppError.badRequest(`Credit rule "${key}" cost must be a non-negative integer`);
+        throw AppError.badRequest(CREDIT_MESSAGES.ruleCostInvalid(key));
       }
       normalized[key] = cost;
     }

@@ -46,6 +46,16 @@ export class CreditConfig {
     });
   }
 
+  static createNew(params: Omit<CreditConfigProps, 'updatedAt'>): CreditConfig {
+    return new CreditConfig({
+      id: params.id,
+      signupBonusCredits: params.signupBonusCredits,
+      creditPacks: toCreditPackConfigs(params.creditPacks),
+      creditRules: { ...params.creditRules },
+      updatedAt: new Date(),
+    });
+  }
+
   get id(): string {
     return this.props.id;
   }
@@ -58,7 +68,7 @@ export class CreditConfig {
     return this.props.creditPacks.map((pack) => ({ ...pack }));
   }
 
-  get creditRules(): Record<string, number> {
+  get creditRules(): CreditRules {
     return { ...this.props.creditRules };
   }
 

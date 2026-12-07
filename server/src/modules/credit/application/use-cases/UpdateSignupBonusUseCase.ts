@@ -12,7 +12,7 @@ export class UpdateSignupBonusUseCase implements IUpdateSignupBonusUseCase {
 
   async execute(input: UpdateSignupBonusInputDto): Promise<UpdateSignupBonusOutputDto> {
     if (!Number.isInteger(input.signupBonusCredits) || input.signupBonusCredits < 0) {
-      throw AppError.badRequest('Signup bonus credits must be a non-negative integer');
+      throw AppError.badRequest(CREDIT_MESSAGES.SIGNUP_BONUS_INVALID);
     }
 
     const config = await this.creditConfigRepository.getConfig();

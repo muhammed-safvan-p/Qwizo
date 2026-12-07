@@ -1,4 +1,4 @@
-import { AppError } from '../../../../shared/errors/AppError';
+import { CREDIT_MESSAGES } from '../../application/constants/creditMessages';
 import type { ICreditConfigRepository } from '../../application/ports/ICreditConfigRepository';
 import { CreditConfig } from '../../domain/entities/CreditConfig';
 import { CreditConfigModel, type ICreditConfigDoc } from '../models/CreditConfig.model';
@@ -35,7 +35,7 @@ export class MongoCreditConfigRepository implements ICreditConfigRepository {
     ).lean<ICreditConfigDoc>();
 
     if (!doc) {
-      throw AppError.internal('Failed to persist credit configuration');
+      throw new Error(CREDIT_MESSAGES.CONFIG_SAVE_FAILED);
     }
 
     return this.toEntity(doc);

@@ -20,21 +20,21 @@ export class UpdateCreditPacksUseCase implements IUpdateCreditPacksUseCase {
       const description = pack.description.trim();
 
       if (!packId) {
-        throw AppError.badRequest('Credit packId is required');
+        throw AppError.badRequest(CREDIT_MESSAGES.CREDIT_PACK_ID_REQUIRED);
       }
       if (seenIds.has(packId)) {
-        throw AppError.badRequest(`Duplicate credit packId: ${packId}`);
+        throw AppError.badRequest(CREDIT_MESSAGES.duplicatePackId(packId));
       }
       seenIds.add(packId);
 
       if (!name) {
-        throw AppError.badRequest(`Credit pack "${packId}" must have a name`);
+        throw AppError.badRequest(CREDIT_MESSAGES.packNameRequired(packId));
       }
       if (!Number.isInteger(pack.credits) || pack.credits <= 0) {
-        throw AppError.badRequest(`Credit pack "${packId}" credits must be a positive integer`);
+        throw AppError.badRequest(CREDIT_MESSAGES.packCreditsInvalid(packId));
       }
       if (!Number.isFinite(pack.priceINR) || pack.priceINR <= 0) {
-        throw AppError.badRequest(`Credit pack "${packId}" priceINR must be greater than 0`);
+        throw AppError.badRequest(CREDIT_MESSAGES.packPriceInvalid(packId));
       }
 
       return {
