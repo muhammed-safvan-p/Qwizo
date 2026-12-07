@@ -7,5 +7,6 @@ export const COMMON_MESSAGES = {
   UNAUTHORIZED: 'User is not authenticated',
   FORBIDDEN: 'You do not have permission to access this resource',
   USER_NOT_FOUND: 'User not found',
+  ACCOUNT_SUSPENDED: 'Your account has been suspended',
   PASSWORDS_DO_NOT_MATCH: 'Passwords do not match',
 } as const;

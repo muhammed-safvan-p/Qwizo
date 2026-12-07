@@ -3,6 +3,7 @@ import type { IJwtTokenGenerator } from '../ports/IJwtTokenGenerator';
 import type { IUserRepository } from '../ports/IUserRepository';
 import type { RefreshTokenInputDto, RefreshTokenOutputDto } from '../dtos/RefreshTokenDto';
 import { AppError } from '../../../../shared/errors/AppError';
+import { COMMON_MESSAGES } from '../../../../shared/constants/messages';
 import { AUTH_MESSAGES } from '../constants/authMessages';
 
 export class RefreshTokenUseCase implements IRefreshTokenUseCase {
@@ -17,6 +18,10 @@ export class RefreshTokenUseCase implements IRefreshTokenUseCase {
     const user = await this.userRepository.findById(payload.userId);
     if (!user) {
       throw AppError.unauthorized(AUTH_MESSAGES.USER_NO_LONGER_EXISTS);
+    }
+
+    if (user.isSuspended) {
+      throw AppError.forbidden(COMMON_MESSAGES.ACCOUNT_SUSPENDED);
     }
 
     const tokenPayload = { userId: user.id, role: user.role };

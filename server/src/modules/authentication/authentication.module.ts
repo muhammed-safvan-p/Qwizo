@@ -106,7 +106,7 @@ const googleAuthUseCase = new GoogleAuthUseCase(
 );
 
 // middlewares
-export const authenticateMiddleware = createAuthenticateMiddleware(jwtTokenGenerator);
+export const authenticateMiddleware = createAuthenticateMiddleware(jwtTokenGenerator, userRepo);
 export { authorizeRole };
 
 // controllers

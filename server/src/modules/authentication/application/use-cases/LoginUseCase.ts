@@ -27,6 +27,10 @@ export class LoginUseCase implements ILoginUseCase {
       throw AppError.unauthorized(AUTH_MESSAGES.INVALID_CREDENTIALS);
     }
 
+    if (user.isSuspended) {
+      throw AppError.forbidden(COMMON_MESSAGES.ACCOUNT_SUSPENDED);
+    }
+
     const isMatch = await this.passwordHasher.compare(input.password, user.passwordHash);
     if (!isMatch) {
       throw AppError.unauthorized(AUTH_MESSAGES.INVALID_CREDENTIALS);
