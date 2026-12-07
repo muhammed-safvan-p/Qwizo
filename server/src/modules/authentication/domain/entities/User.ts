@@ -111,4 +111,8 @@ export class User {
     this.props.isSuspended = false;
     this.props.updatedAt = new Date();
   }
+
+  applyCredits(credits: UserCredits): void {
+    this.props.credits = { ...credits };
+  }
 }

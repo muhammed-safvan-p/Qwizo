@@ -5,6 +5,7 @@ import type { IUserRepository } from '../ports/IUserRepository';
 import type { IOTPHasher } from '../ports/IOTPHasher';
 import type { IIdGenerator } from '../ports/IIdGenerator';
 import type { IJwtTokenGenerator } from '../ports/IJwtTokenGenerator';
+import type { ISignupBonusService } from '../ports/ISignupBonusService';
 import type { InitiateVerifyOtpInput, IntiateVerifyOtpOutput } from '../dtos/InitiateVerifyOtpDto';
 
 import { AppError } from '../../../../shared/errors/AppError';
@@ -17,6 +18,7 @@ export class VerifyOtpUseCase {
     private readonly idGenerator: IIdGenerator,
     private readonly userRepository: IUserRepository,
     private readonly jwtTokenGenerator: IJwtTokenGenerator,
+    private readonly signupBonusService: ISignupBonusService,
   ) {}
 
   async execute(input: InitiateVerifyOtpInput): Promise<IntiateVerifyOtpOutput> {
@@ -61,6 +63,11 @@ export class VerifyOtpUseCase {
     });
     await this.userRepository.save(user);
     await this.pendingRegistrationRepo.deleteByEmail(email);
+
+    const updatedCredits = await this.signupBonusService.grantForNewUser(user.id);
+    if (updatedCredits) {
+      user.applyCredits(updatedCredits);
+    }
 
     const accessToken = await this.jwtTokenGenerator.generateAccessToken({
       userId: user.id,

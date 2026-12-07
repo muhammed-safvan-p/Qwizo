@@ -9,6 +9,8 @@ import { ResendEmailService } from './infrastructure/services/ResendEmailService
 import { UuidGenerator } from './infrastructure/services/UuidGenerator';
 import { JwtTokenGenerator } from './infrastructure/services/JwtTokenGenerator';
 import { GoogleAuthService } from './infrastructure/services/GoogleAuthService';
+import { CreditSignupBonusAdapter } from './infrastructure/services/CreditSignupBonusAdapter';
+import { grantSignupBonusUseCase } from '../credit/credit.services';
 
 import { InitiateRegistrationUseCase } from './application/use-cases/InitiateRegistrationUseCase';
 import { VerifyOtpUseCase } from './application/use-cases/VerifyOtpUseCase';
@@ -49,6 +51,7 @@ const googleAuthService = new GoogleAuthService(
   process.env.GOOGLE_CLIENT_ID ?? '',
   process.env.GOOGLE_CLIENT_SECRET ?? '',
 );
+const signupBonusService = new CreditSignupBonusAdapter(grantSignupBonusUseCase);
 
 //use cases
 const initiateRegistrationUseCase = new InitiateRegistrationUseCase(
@@ -67,6 +70,7 @@ const verifyOtpUseCase = new VerifyOtpUseCase(
   idGenerator,
   userRepo,
   jwtTokenGenerator,
+  signupBonusService,
 );
 
 const loginUseCase = new LoginUseCase(userRepo, passwordHasher, jwtTokenGenerator);
@@ -103,6 +107,7 @@ const googleAuthUseCase = new GoogleAuthUseCase(
   googleAuthService,
   idGenerator,
   jwtTokenGenerator,
+  signupBonusService,
 );
 
 // middlewares

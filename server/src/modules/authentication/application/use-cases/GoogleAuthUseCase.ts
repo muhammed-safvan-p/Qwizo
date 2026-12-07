@@ -5,6 +5,7 @@ import type { IUserRepository } from '../ports/IUserRepository';
 import type { IGoogleAuthService } from '../ports/IGoogleAuthService';
 import type { IIdGenerator } from '../ports/IIdGenerator';
 import type { IJwtTokenGenerator } from '../ports/IJwtTokenGenerator';
+import type { ISignupBonusService } from '../ports/ISignupBonusService';
 import type { GoogleAuthInputDto, GoogleAuthOutputDto } from '../dtos/GoogleAuthDto';
 
 import { AppError } from '../../../../shared/errors/AppError';
@@ -16,6 +17,7 @@ export class GoogleAuthUseCase implements IGoogleAuthUseCase {
     private readonly googleAuthService: IGoogleAuthService,
     private readonly idGenerator: IIdGenerator,
     private readonly jwtTokenGenerator: IJwtTokenGenerator,
+    private readonly signupBonusService: ISignupBonusService,
   ) {}
 
   async execute(input: GoogleAuthInputDto): Promise<GoogleAuthOutputDto> {
@@ -37,6 +39,11 @@ export class GoogleAuthUseCase implements IGoogleAuthUseCase {
         authProvider: 'google',
       });
       await this.userRepository.save(user);
+
+      const updatedCredits = await this.signupBonusService.grantForNewUser(user.id);
+      if (updatedCredits) {
+        user.applyCredits(updatedCredits);
+      }
     } else {
       if (user.isSuspended) {
         throw AppError.forbidden(AUTH_MESSAGES.ACCOUNT_SUSPENDED);
