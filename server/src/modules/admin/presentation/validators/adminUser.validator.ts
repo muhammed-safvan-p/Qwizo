@@ -20,5 +20,10 @@ export const getUserParamsSchema = z.object({
   userId: z.string().trim().min(1, 'User ID is required'),
 });
 
+export const updateUserStatusSchema = z.object({
+  isSuspended: z.boolean(),
+});
+
 export type GetUsersQueryInput = z.infer<typeof getUsersQuerySchema>;
 export type GetUserParamsInput = z.infer<typeof getUserParamsSchema>;
+export type UpdateUserStatusInput = z.infer<typeof updateUserStatusSchema>;

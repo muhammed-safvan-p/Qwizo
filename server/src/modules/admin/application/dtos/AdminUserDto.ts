@@ -30,6 +30,17 @@ export interface GetUserByIdOutputDto {
   user: User;
 }
 
+export interface UpdateUserStatusInputDto {
+  adminId: string;
+  userId: string;
+  isSuspended: boolean;
+}
+
+export interface UpdateUserStatusOutputDto {
+  user: User;
+  message: string;
+}
+
 export interface AdminUserResponseDto {
   id: string;
   name: string;

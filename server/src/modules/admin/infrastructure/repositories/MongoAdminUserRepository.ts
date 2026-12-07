@@ -41,6 +41,18 @@ export class MongoAdminUserRepository implements IAdminUserRepository {
     return this.toEntity(doc);
   }
 
+  async update(user: User): Promise<void> {
+    await UserModel.updateOne(
+      { _id: user.id },
+      {
+        $set: {
+          isSuspended: user.isSuspended,
+          updatedAt: user.updatedAt,
+        },
+      },
+    );
+  }
+
   private toEntity(doc: IUserDoc): User {
     return User.create({
       id: doc._id,
