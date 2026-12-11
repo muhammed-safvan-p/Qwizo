@@ -1,5 +1,7 @@
 import type { ApiSuccessResponse } from '@/features/auth/types/auth.types';
 import type {
+  GetAdminCreditTransactionsParams,
+  GetAdminCreditTransactionsResponseData,
   GetCreditConfigResponseData,
   UpdateCreditPacksRequest,
   UpdateCreditRulesRequest,
@@ -41,6 +43,15 @@ export const adminCreditApi = {
       '/admin/credit-config/credit-rules',
       payload,
     );
+    return data;
+  },
+
+  async getTransactions(
+    params?: GetAdminCreditTransactionsParams,
+  ): Promise<ApiSuccessResponse<GetAdminCreditTransactionsResponseData>> {
+    const { data } = await apiClient.get<
+      ApiSuccessResponse<GetAdminCreditTransactionsResponseData>
+    >('/admin/credit-transactions', { params });
     return data;
   },
 };

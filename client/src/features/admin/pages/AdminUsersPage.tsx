@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router';
 import { AlertCircle, Check, Coins, Copy, Eye, RefreshCw, Search, Users } from 'lucide-react';
 import { useAdminUsers, type StatusFilter } from '@/features/admin/hooks/useAdminUsers';
 import {
@@ -200,14 +201,16 @@ export default function AdminUsersPage() {
                     </TableCell>
 
                     <TableCell className="text-right">
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        aria-label={`View ${user.name}`}
-                        leftIcon={<Eye className="size-4" strokeWidth={2} />}
-                      >
-                        View
-                      </Button>
+                      <Link to={`/admin/users/${user.id}`}>
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          aria-label={`View ${user.name}`}
+                          leftIcon={<Eye className="size-4" strokeWidth={2} />}
+                        >
+                          View
+                        </Button>
+                      </Link>
                     </TableCell>
                   </TableRow>
                 ))}

@@ -17,8 +17,11 @@ const WorkspacePlaceholderPage = lazy(
 );
 const AdminDashboardPage = lazy(() => import('@/features/admin/pages/AdminDashboardPage'));
 const AdminUsersPage = lazy(() => import('@/features/admin/pages/AdminUsersPage'));
+const AdminUserDetailPage = lazy(() => import('@/features/admin/pages/AdminUserDetailPage'));
 const AdminCreditsPage = lazy(() => import('@/features/credits/pages/AdminCreditsPage'));
 const AdminCreditConfigPage = lazy(() => import('@/features/credits/pages/AdminCreditConfigPage'));
+const CreditsPage = lazy(() => import('@/features/credits/pages/CreditsPage'));
+const BuyCreditsPage = lazy(() => import('@/features/credits/pages/BuyCreditsPage'));
 const DesignSystemPage = lazy(() => import('@/features/design-system/pages/DesignSystemPage'));
 
 function RouteFallback() {
@@ -122,15 +125,8 @@ export function AppRouter() {
                 />
               }
             />
-            <Route
-              path="/credits"
-              element={
-                <WorkspacePlaceholderPage
-                  title="Credits"
-                  description="View your AI credit balance and usage history."
-                />
-              }
-            />
+            <Route path="/credits" element={<CreditsPage />} />
+            <Route path="/credits/buy" element={<BuyCreditsPage />} />
           </Route>
 
           <Route
@@ -142,6 +138,7 @@ export function AppRouter() {
           >
             <Route path="/admin/dashboard" element={<AdminDashboardPage />} />
             <Route path="/admin/users" element={<AdminUsersPage />} />
+            <Route path="/admin/users/:userId" element={<AdminUserDetailPage />} />
             <Route path="/admin/credits" element={<AdminCreditsPage />} />
             <Route path="/admin/credits/config" element={<AdminCreditConfigPage />} />
             <Route

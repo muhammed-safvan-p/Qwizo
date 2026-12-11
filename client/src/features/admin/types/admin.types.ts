@@ -33,3 +33,15 @@ export interface GetAdminUsersResponseData {
   users: AdminUser[];
   pagination: PaginationMeta;
 }
+
+export interface GetAdminUserByIdResponseData {
+  user: AdminUser;
+}
+
+export interface UpdateAdminUserStatusRequest {
+  isSuspended: boolean;
+}
+
+export interface UpdateAdminUserStatusResponseData {
+  user: AdminUser;
+}
